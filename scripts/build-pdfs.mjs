@@ -22,13 +22,12 @@ await page.pdf({
   printBackground: true,
 });
 
-/* The portfolio is laid out for 1440px; A4 landscape at 0.78 fits it. */
-await page.goto(`${base}/`, { waitUntil: "networkidle" });
+/* The portfolio is a slide deck: /deck declares `@page { size: 1280px 720px }`
+   and one break per slide, so the CSS page size is the authority here. */
+await page.goto(`${base}/deck`, { waitUntil: "networkidle" });
 await page.pdf({
   path: "public/deny-rianto-portfolio.pdf",
-  landscape: true,
-  format: "A4",
-  scale: 0.78,
+  preferCSSPageSize: true,
   printBackground: true,
 });
 
