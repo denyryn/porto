@@ -5,7 +5,7 @@ export const projects: Project[] = [
     title: "Katresna Creations",
     plate: "NEXT",
     description:
-      "A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy — the unglamorous infrastructure that keeps a small product online.",
+      "A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy, the unglamorous infrastructure that keeps a small product online.",
     meta: "Product Engineer · Katresna · 2025–Present",
     href: "https://katresna.web.id",
     hrefLabel: "katresna.web.id",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     title: "Histora",
     plate: "MV3",
     description:
-      "A browser extension that removes chosen pages from history as they load. Exact rules — domain, subdomain, keyword, path — an audit log, and a scheduled re-check, all running on the device with no network requests.",
+      "A browser extension that removes chosen pages from history as they load. Rules match domain, subdomain, keyword, and path exactly, with an audit log and a scheduled re-check. All of it runs on the device, with no network requests.",
     meta: "Browser extension · Personal · 2026",
     href: "https://github.com/denyryn/histora",
     hrefLabel: "github.com/denyryn/histora",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     title: "Authentia",
     plate: "MV3",
     description:
-      "A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page — no camera. Chromium MV3 and Firefox MV2.",
+      "A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page, no camera. Chromium MV3 and Firefox MV2.",
     meta: "Browser extension · Personal · 2026",
     href: "https://github.com/denyryn/authentia",
     hrefLabel: "github.com/denyryn/authentia",

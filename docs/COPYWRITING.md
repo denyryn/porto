@@ -29,6 +29,8 @@ Also banned, because they read as machine-written even when the sentence is true
 10. Self-assessment with no object — "practiced cross-team communication", "clean, maintainable code",
     "adept at". Say what was built and who it was handed to.
 11. "end to end" more than three times on the page. It is a house phrase, not a tic.
+12. Em dashes in running copy — the colon-shaped tell of machine prose. Use a colon, a comma, or a full
+    stop. En dashes stay only inside date ranges (`Sept 2025 – Present`).
 
 ---
 
@@ -74,7 +76,7 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 1 — Katresna Creations
 - **Title:** `Katresna Creations`
-- **Description:** A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy — the unglamorous infrastructure that keeps a small product online.
+- **Description:** A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy, the unglamorous infrastructure that keeps a small product online.
 - **Metadata:** `Product Engineer · Katresna · 2025–Present`
 - **Link label:** `katresna.web.id`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
@@ -112,7 +114,7 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 7 — Histora
 - **Title:** `Histora`
-- **Description:** A browser extension that removes chosen pages from history as they load. Exact rules — domain, subdomain, keyword, path — an audit log, and a scheduled re-check, all running on the device with no network requests.
+- **Description:** A browser extension that removes chosen pages from history as they load. Rules match domain, subdomain, keyword, and path exactly, with an audit log and a scheduled re-check. All of it runs on the device, with no network requests.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/histora`
 - **Visual:** none — stack kicker `MV3`
@@ -126,7 +128,7 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 9 — Authentia
 - **Title:** `Authentia`
-- **Description:** A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page — no camera. Chromium MV3 and Firefox MV2.
+- **Description:** A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page, no camera. Chromium MV3 and Firefox MV2.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/authentia`
 - **Visual:** none — stack kicker `MV3`
@@ -158,7 +160,7 @@ page's real `<h1>` is `BUILT, SHIPPED.` in the opening strip (§2).
 
 **Body, one column capped at ~65ch (58 of 60 words — cut before adding):**
 
-> Deny Rianto builds systems end to end — schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.
+> Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.
 
 **Byline beneath the body (Editorial New 17px, Charcoal):**
 
@@ -210,21 +212,21 @@ Small kicker beneath: `Roles, newest first.`
 - **Role:** `Hybrid Fullstack Engineer`
 - **Org:** `Azura Labs`
 - **Dates:** `Sept 2025 – Present`
-- **Line:** Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead — reviews others' code while shipping his own, takes over in-flight features.
+- **Line:** Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead; reviews others' code while shipping his own, takes over in-flight features.
 - **Stack:** `Go · Nuxt.js · Tailwind CSS · PostgreSQL · Docker · Java Spring Boot · jQuery · Bootstrap · Laravel`
 
 ### Row 2
 - **Role:** `Hybrid Fullstack Engineer & IT Lead`
 - **Org:** `ID Career`
 - **Dates:** `Sept 2026 – Present`
-- **Line:** Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React — 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.
+- **Line:** Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React. 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.
 - **Stack:** `Laravel · Inertia.js · React · REST API integration · Git`
 
 ### Row 3
 - **Role:** `Remote Mobile Developer Intern`
 - **Org:** `PT. Muri Digital Grup Internasional`
 - **Dates:** `Apr – Jun 2025`
-- **Line:** Cross-platform mobile delivery in a remote Agile team — sprint planning, daily stand-ups, and a shared API contract with the backend.
+- **Line:** Cross-platform mobile delivery in a remote Agile team: sprint planning, daily stand-ups, and a shared API contract with the backend.
 - **Stack:** `React Native · Expo · Redux · Git`
 
 ### Earlier (caption line, no card)
@@ -250,7 +252,7 @@ Small kicker beneath: `Education, GPA, five certifications.`
 
 | Line | Caption |
 |---|---|
-| `TOEIC — 815` | `ETS · Jul 2026` |
+| `TOEIC 815` | `ETS · Jul 2026` |
 | `Frontend Developer (React)` | `HackerRank · Jun 2025` |
 | `Problem Solving (Basic)` | `HackerRank · Jun 2025` |
 | `Oracle Database Programming SQL` | `Oracle Academy · Jul 2023` |
@@ -301,11 +303,11 @@ cut the clause rather than soften it.
 
 **`<title>`**
 
-> Deny Rianto — Fullstack Engineer & DevOps, Semarang
+> Deny Rianto, Fullstack Engineer & DevOps, Semarang
 
 **Meta description (143 chars):**
 
-> Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years of government, healthcare, and competition systems — built end to end.
+> Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, healthcare, and competition systems end to end.
 
 **OG title**
 

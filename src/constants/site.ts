@@ -8,9 +8,9 @@ export const site = {
   email: "denyrianto@outlook.com",
   location: "Semarang, ID",
   wordmark: "Deny Rianto, Fullstack Engineer",
-  title: "Deny Rianto — Fullstack Engineer & DevOps, Semarang",
+  title: "Deny Rianto, Fullstack Engineer & DevOps, Semarang",
   description:
-    "Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years of government, healthcare, and competition systems — built end to end.",
+    "Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, healthcare, and competition systems end to end.",
   ogTitle: "Deny Rianto, Fullstack Engineer",
   ogDescription:
     "Two years of production web systems: Go, Laravel, Nuxt, PostgreSQL, Docker. Built end to end, deployed on self-hosted infrastructure.",
@@ -60,7 +60,7 @@ export const hero = {
 
 export const bio = {
   label: "ABOUT",
-  body: "Deny Rianto builds systems end to end — schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.",
+  body: "Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.",
   byline: "Deny Rianto · fullstack engineer · Semarang, ID",
 };
 

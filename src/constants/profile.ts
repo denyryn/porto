@@ -64,14 +64,14 @@ export const roles: Role[] = [
     role: "Hybrid Fullstack Engineer & IT Lead",
     org: "ID Career",
     dates: "Sept 2026 – Present",
-    line: "Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React — 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.",
+    line: "Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React. 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.",
     stack: ["Laravel", "Inertia.js", "React", "REST API integration", "Git"],
   },
   {
     role: "Hybrid Fullstack Engineer",
     org: "Azura Labs",
     dates: "Sept 2025 – Present",
-    line: "Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead — reviews others' code while shipping his own, takes over in-flight features.",
+    line: "Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead; reviews others' code while shipping his own, takes over in-flight features.",
     stack: [
       "Go",
       "Nuxt.js",
@@ -88,7 +88,7 @@ export const roles: Role[] = [
     role: "Remote Mobile Developer Intern",
     org: "PT. Muri Digital Grup Internasional",
     dates: "Apr – Jun 2025",
-    line: "Cross-platform mobile delivery in a remote Agile team — sprint planning, daily stand-ups, and a shared API contract with the backend.",
+    line: "Cross-platform mobile delivery in a remote Agile team: sprint planning, daily stand-ups, and a shared API contract with the backend.",
     stack: ["React Native", "Expo", "Redux", "Git"],
   },
 ];
@@ -106,7 +106,7 @@ export const education: Education = {
 };
 
 export const certifications: Certification[] = [
-  { name: "TOEIC — 815", issuer: "ETS", date: "Jul 2026" },
+  { name: "TOEIC 815", issuer: "ETS", date: "Jul 2026" },
   { name: "Frontend Developer (React)", issuer: "HackerRank", date: "Jun 2025" },
   { name: "Problem Solving (Basic)", issuer: "HackerRank", date: "Jun 2025" },
   {
