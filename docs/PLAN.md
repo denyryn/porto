@@ -91,9 +91,9 @@ solid parchment. See `COPYWRITING.md §3` for the control labels.
 | # | Title | Link | Why it's here |
 |---|---|---|---|---|
 | 1 | Katresna Creations | katresna.web.id | Only live public product; proves end-to-end + SEO + CI/CD |
-| 2 | National Competition Platform | — | Go + Nuxt + Postgres + Docker, delivered ahead of schedule |
-| 3 | National Competition System | — | Laravel + Inertia + React, 90% of the build in week one |
-| 4 | Ministry Portal — Maintenance & Features | — | Sole bugfix owner, 35% feature contribution, Java stack |
+| 2 | National Games Competition Platform | — | Go + Nuxt + Postgres + Docker, games-based competition, delivered ahead of schedule |
+| 3 | National Competition System | — | Laravel + Inertia + React, enterprise-grade and Indonesia-wide, 90% of the build in week one |
+| 4 | Enterprise Task Distribution & Document Processing Platform | — | Trademark application documents, sole bugfix owner, 35% feature contribution, three tasks taken over, Java stack |
 | 5 | SatuSehat Hospital Integration | — | National health-platform integration, Laravel |
 | 6 | Cross-Platform Mobile App | — | React Native + Expo; shows range beyond web |
 | 7 | Histora | github.com/denyryn/histora | Personal tool; TypeScript, browser APIs, strict rule matching, privacy claim with nothing to hide |
@@ -144,7 +144,7 @@ Three rows, newest first, plus one tertiary line. `EXPERIENCE` is the dullest wo
 
 | Org | Role | Dates | One-line proof |
 |---|---|---|---|
-| Azura Labs | Hybrid Fullstack Engineer | Sept 2025 – Present | Three distinct engagements: competition platform (Go/Nuxt), ministry project (Spring Boot), SatuSehat (Laravel) |
+| Azura Labs | Hybrid Fullstack Engineer | Sept 2025 – Present | Three distinct engagements: games competition platform (Go/Nuxt), ministry trademark platform (Spring Boot), SatuSehat (Laravel) |
 | ID Career | Hybrid Fullstack Engineer & IT Lead | Sept 2026 – Present | National competition system, vendor API integration, Laravel + Inertia + React |
 | PT. Muri Digital Grup Internasional | Remote Mobile Developer Intern | Apr – Jun 2025 | React Native + Expo, Agile/remote delivery |
 | *(tertiary, caption)* | Curriculum Content Developer, Semarang State Polytechnic | Oct – Dec 2024 | WordPress/WooCommerce course modules — one line, no card |

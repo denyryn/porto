@@ -22,7 +22,7 @@
 
 ## Professional Summary
 
-Fullstack Engineer with 2 years of hands-on experience shipping production web and mobile applications — from API design and database modeling to containerized deployment. Adept at writing clean, maintainable code and collaborating across time zones in remote-first teams.
+Fullstack Engineer, two years in production. API design, database modeling, and the containerized deployment underneath: Docker, reverse proxy, CI/CD on self-hosted infrastructure. Works with a remote team across time zones. AI coding agents draft roughly 80% of delivery; he reviews, integrates, and owns what ships.
 
 ---
 
@@ -59,7 +59,7 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 ### Hybrid Fullstack Engineer & IT Lead — ID Career
 *Sept 2026 – Present | Semarang, Indonesia*
 
-- Working on **national competition system**, collaborating with external vendors for API integration
+- Working on **national competition system** — enterprise-grade, served Indonesia-wide — collaborating with external vendors for API integration
 - Built E2E fullstack project with **Laravel, Inertia.js, and React** — delivered **90% progress within the first week** after joining, owning fullstack development end-to-end
 - As sole developer, improved **overall application speed by 90%** through frontend and backend work
 - **Tech stack:** Laravel, Inertia.js, React, REST API Integration, Git
@@ -69,8 +69,8 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 
 **Four distinct responsibilities under this role — do not conflate their tech stacks:**
 
-1. **National competition platform** — DevOps and Fullstack Engineer. Go backend, Nuxt.js + Tailwind CSS frontend, PostgreSQL, Docker. Delivered ahead of schedule.
-2. **Government ministry project** — Sole contributor for bugfixing during the project's maintenance stage. 35% contribution on feature building. Java Spring Boot, JQuery, Bootstrap.
+1. **National games competition platform** — DevOps and Fullstack Engineer. Games-based national competition. Go backend, Nuxt.js + Tailwind CSS frontend, PostgreSQL, Docker. Delivered ahead of schedule.
+2. **Trademark application task distribution and document processing platform** (government ministry client) — Sole contributor for bugfixing during the project's maintenance stage, taking over three tasks from other engineers. 35% contribution on feature building. Java Spring Boot, JQuery, Bootstrap.
 3. **Hospital feature (Satusehat)** — Laravel, JQuery, Bootstrap. Integrated with Indonesia's national health platform.
 4. **Project engineer lead** — reviews other engineers' code while shipping his own work; takes over in-flight features when needed.
 

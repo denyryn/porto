@@ -21,6 +21,15 @@ Rules:
 Banned words: passionate, leverage, seamless, cutting-edge, journey, dynamic, robust, synergy, ninja, rockstar,
 "results-driven", "proven track record". They date the page and say nothing.
 
+Also banned, because they read as machine-written even when the sentence is true:
+
+8. Negation chains — "no telemetry, no network requests, no remote code", "no screenshots, no DevTools,
+   nothing leaves the browser". State what runs, then at most one absence.
+9. A closing aphorism on every card. One card may land a line; nine in a row is a template.
+10. Self-assessment with no object — "practiced cross-team communication", "clean, maintainable code",
+    "adept at". Say what was built and who it was handed to.
+11. "end to end" more than three times on the page. It is a house phrase, not a tic.
+
 ---
 
 ## 1. Navigation
@@ -65,26 +74,27 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 1 — Katresna Creations
 - **Title:** `Katresna Creations`
-- **Description:** A digital service platform built end to end: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy — the unglamorous infrastructure that keeps a small product online.
+- **Description:** A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy — the unglamorous infrastructure that keeps a small product online.
 - **Metadata:** `Product Engineer · Katresna · 2025–Present`
 - **Link label:** `katresna.web.id`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
-### Card 2 — National Competition Platform
-- **Title:** `National Competition Platform`
-- **Description:** Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys. Delivered ahead of schedule, with external vendor APIs integrated end to end. Two vendors, one contract, no excuses in the retro.
+### Card 2 — National Games Competition Platform
+- **Title:** `National Games Competition Platform`
+- **Description:** Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a games-based national competition. Delivered ahead of schedule, with external vendor APIs integrated end to end.
 - **Metadata:** `Fullstack & DevOps · Azura Labs · 2025–Present`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
 ### Card 3 — National Competition System
 - **Title:** `National Competition System`
-- **Description:** Sole developer on a national competition system: Laravel, Inertia.js, and React — 90% complete in the first week, vendor APIs wired in end to end. Frontend and backend work cut overall app speed by 90%.
+- **Description:** Sole developer on an enterprise-grade national competition system served Indonesia-wide: Laravel, Inertia.js, and React. 90% complete in the first week, with vendor APIs integrated alongside. Frontend and backend work cut overall app speed by 90%.
 - **Metadata:** `Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 – Present`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
-### Card 4 — Ministry Portal
-- **Title:** `Ministry Portal — Maintenance & Features`
-- **Description:** Sole bugfix owner through the maintenance window, then 35% of feature delivery. Java Spring Boot, jQuery, Bootstrap. Maintenance teaches what the original author meant, not what he wrote.
+### Card 4 — Enterprise Task Distribution & Document Processing Platform
+- **Title:** `Enterprise Task Distribution & Document Processing Platform`
+- **Description:** Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Sole bugfix owner through the maintenance window, then 35% of feature delivery and three tasks taken over from other engineers.
+- **NDA:** client is a directorate under a government ministry; the domain (trademark application processing) may be described, the client's name may not. The description must not repeat the title.
 - **Metadata:** `Fullstack Engineer · Azura Labs · 2025–Present`
 - **Visual:** none (NDA) — stack kicker only
 
@@ -102,14 +112,14 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 7 — Histora
 - **Title:** `Histora`
-- **Description:** A browser extension that removes chosen pages from history as they load. Exact rules — domain, subdomain, keyword, path — a local audit log, and a scheduled re-check. No telemetry, no network requests, no remote code.
+- **Description:** A browser extension that removes chosen pages from history as they load. Exact rules — domain, subdomain, keyword, path — an audit log, and a scheduled re-check, all running on the device with no network requests.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/histora`
 - **Visual:** none — stack kicker `MV3`
 
 ### Card 8 — Wecom
 - **Title:** `Wecom`
-- **Description:** Point at any element on a page, leave a comment, and export a locator a coding agent can act on: selector, tag, text, geometry, URL. No screenshots, no DevTools, nothing leaves the browser.
+- **Description:** Point at any element on a page, leave a comment, and export a locator a coding agent can act on: selector, tag, text, geometry, URL. Reads the DOM instead of a screenshot; nothing leaves the browser.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/wecom`
 - **Visual:** none — stack kicker `MV3`
@@ -148,7 +158,7 @@ page's real `<h1>` is `BUILT, SHIPPED.` in the opening strip (§2).
 
 **Body, one column capped at ~65ch (58 of 60 words — cut before adding):**
 
-> Deny Rianto builds systems end to end — schema and API through container and reverse proxy. Two years of production work across a national competition platform, a ministry portal, and a hospital integration with Indonesia’s national health data platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.
+> Deny Rianto builds systems end to end — schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.
 
 **Byline beneath the body (Editorial New 17px, Charcoal):**
 
@@ -200,21 +210,21 @@ Small kicker beneath: `Roles, newest first.`
 - **Role:** `Hybrid Fullstack Engineer`
 - **Org:** `Azura Labs`
 - **Dates:** `Sept 2025 – Present`
-- **Line:** Three engagements: national competition platform in Go and Nuxt, ministry project in Spring Boot, SatuSehat integration in Laravel. As project engineer lead, reviews others' code while shipping his own and takes over in-flight features.
+- **Line:** Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead — reviews others' code while shipping his own, takes over in-flight features.
 - **Stack:** `Go · Nuxt.js · Tailwind CSS · PostgreSQL · Docker · Java Spring Boot · jQuery · Bootstrap · Laravel`
 
 ### Row 2
 - **Role:** `Hybrid Fullstack Engineer & IT Lead`
 - **Org:** `ID Career`
 - **Dates:** `Sept 2026 – Present`
-- **Line:** National competition system built on Laravel, Inertia.js, and React — 90% of the build in the first week, vendor APIs integrated alongside. As sole developer, frontend and backend work cut overall app speed by 90%.
+- **Line:** Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React — 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.
 - **Stack:** `Laravel · Inertia.js · React · REST API integration · Git`
 
 ### Row 3
 - **Role:** `Remote Mobile Developer Intern`
 - **Org:** `PT. Muri Digital Grup Internasional`
 - **Dates:** `Apr – Jun 2025`
-- **Line:** Cross-platform mobile delivery in a remote Agile team — sprint planning, daily stand-ups, and a shared API contract with the backend. Practiced cross-team communication and progress reporting.
+- **Line:** Cross-platform mobile delivery in a remote Agile team — sprint planning, daily stand-ups, and a shared API contract with the backend.
 - **Stack:** `React Native · Expo · Redux · Git`
 
 ### Earlier (caption line, no card)
@@ -299,7 +309,7 @@ cut the clause rather than soften it.
 
 **OG title**
 
-> Deny Rianto, Fullstack Engineer is
+> Deny Rianto, Fullstack Engineer
 
 **OG image**
 
@@ -332,7 +342,7 @@ Alt text describes what is visible, not the project's value.
 | Portrait | `Stylised portrait of Deny Rianto against a warm parchment background.` |
 | Katresna card | `Katresna Creations homepage: service listings on a cream background.` |
 | Competition platform card | `Competition platform interface showing a leaderboard and bracket view.` |
-| Ministry portal card | `Government ministry portal dashboard with data tables and navigation.` |
+| Enterprise platform card | `Task distribution dashboard with document queues, data tables, and navigation.` |
 | SatuSehat card | `Hospital patient record screen with national health platform integration status.` |
 | Mobile app card | `Cross-platform mobile app screens on a phone frame.` |
 | Stamp seal | `Decorative postage stamp reading Deny Rianto, Semarang, 2026.` |
@@ -371,6 +381,9 @@ Facts used, and where they come from — check this before publishing.
 | 90% app speed improvement (solo) | ID Career bullet |
 | 35% feature contribution | Azura Labs, item 2 |
 | Project engineer lead — reviews others' code while shipping his own, takes over in-flight features | Azura Labs, item 4 |
+| Games-based format of the Azura competition platform | Azura Labs, item 1 (named 2026-11-01) |
+| Enterprise-grade system, served Indonesia-wide (ID Career) | ID Career (named 2026-11-01) |
+| Trademark application processing on an enterprise task/document platform; three tasks taken over | Azura Labs, item 2 (domain approved 2026-11-01) |
 | Delivered ahead of schedule | Azura Labs, item 1 |
 | GPA 3.88/4.00 | Education |
 | TOEIC 815 | Certifications |
