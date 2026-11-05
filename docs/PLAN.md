@@ -36,20 +36,19 @@ Two audiences, one page:
 
 ## 3. Information architecture
 
-Single scrolling page. Order mirrors the Miranda layout rhythm: strip → grid → banner → about → banner → rows → footer.
+Single scrolling page. Order mirrors the Miranda layout rhythm: strip → grid → about → stack → experience → credentials → footer + closing band. Every section opens with a full-bleed ink banner that shrinks to a caption bar on scroll.
 
 | # | Section | Design component | Purpose |
 |---|---|---|---|
 | 1 | Header bar | Editorial Header Bar | Location, name, menu |
 | 2 | Opening strip | Three-Column Section Header | portrait / `BUILT, SHIPPED.` — sets the broadsheet tone, carries the page's `h1` |
 | 3 | Work grid | Project Grid Card ×9 | Six client and product builds, then three personal browser extensions |
-| 4 | Banner I | Display Banner Block | **SELECTED WORK** — closes the work half of the page |
+| 4 | Section banners | Display Banner Block | **SELECTED WORK** / **ABOUT** / **STACK** / **THE RECORD** / **PAPER TRAIL** — one per section; shrinks to a caption bar on scroll |
 | 5 | About | Label + drop-cap paragraph | Who he is, where, what he does |
-| 6 | Banner II | Display Banner Block | **THE RECORD** — announces the technical half |
-| 7 | Stack | Project Metadata Row pattern (no new chart component) | Languages, frameworks, infra, tiers |
-| 8 | Experience | Editorial rows (title / org / dates / byline) | 3 roles + 1 line of earlier work |
-| 9 | Credentials | Caption block / Stamp Seal | Education, GPA, 5 certifications |
-| 10 | Footer | Two-column text block + Stamp Seal | Contact, links, colophon |
+| 6 | Stack | Project Metadata Row pattern (no new chart component) | Languages, frameworks, infra, tiers |
+| 7 | Experience | Editorial rows (title / org / dates / byline) | 3 roles + 1 line of earlier work |
+| 8 | Credentials | Caption block / Stamp Seal | Education, GPA, 5 certifications |
+| 9 | Footer | Two-column text block + Stamp Seal | Contact, links, colophon, then the **SAY HI** mailto band |
 
 **Cut for laziness:** no blog, no case-study detail pages, no contact form, no dark mode, no i18n.
 A `mailto:` link beats a form for one person. Revisit only if a case-study page is explicitly requested.

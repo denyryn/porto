@@ -4,9 +4,9 @@ import Lenis from "lenis";
 
 /**
  * Motion is supporting, not decorative: one entrance for the masthead, one
- * reveal for editorial blocks, one press-roll for the display banners.
- * Everything is skipped under prefers-reduced-motion — native scroll, no
- * hidden content, no animation.
+ * reveal for editorial blocks, one scroll-scrubbed shrink for the section
+ * banners. Everything is skipped under prefers-reduced-motion — native
+ * scroll, no hidden content, no animation.
  */
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (!reduced.matches) {
@@ -55,13 +55,22 @@ if (!reduced.matches) {
     });
   });
 
+  /* Section banners: --s drives a calc() mix from full display size to the
+     slim caption-bar end state (see SectionBanner.astro). Scrubbed, so the
+     band shrinks as it approaches centre screen and grows again on the way
+     back up. */
   gsap.utils.toArray<HTMLElement>("[data-banner]").forEach((element) => {
-    gsap.from(element, {
-      yPercent: 10,
-      clipPath: "inset(0% 0% 100% 0%)",
-      duration: 1.1,
-      ease: "power4.out",
-      scrollTrigger: { trigger: element, start: "top 95%", once: true },
+    const state = { s: 0 };
+    gsap.to(state, {
+      s: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: element,
+        start: "top 80%",
+        end: "center center",
+        scrub: 0.35,
+      },
+      onUpdate: () => element.style.setProperty("--s", state.s.toFixed(4)),
     });
   });
 

@@ -2,8 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import WorkSection from "../components/WorkSection.astro";
-import Banner from "../components/Banner.astro";
 import Bio from "../components/Bio.astro";
+import ClosingBanner from "../components/ClosingBanner.astro";
 import StackSection from "../components/StackSection.astro";
 import ExperienceSection from "../components/ExperienceSection.astro";
 import CredentialsSection from "../components/CredentialsSection.astro";
@@ -17,12 +17,11 @@ export const prerender = true;
   <Header />
   <main id="main">
     <WorkSection />
-    <Banner word="SELECTED WORK" scale="selected-work" />
     <Bio />
-    <Banner word="THE RECORD" scale="the-record" />
     <StackSection />
     <ExperienceSection />
     <CredentialsSection />
   </main>
   <SiteFooter />
+  <ClosingBanner />
 </BaseLayout>

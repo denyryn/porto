@@ -16,7 +16,7 @@ Rules:
 4. No adjectives about himself. "Detail-oriented", "passionate", "innovative" never appear.
 5. Numbers only where the CV has them: 2 years, 90%, 35%, 3.88, 815.
 6. Sentence case for running text; ALL CAPS only in Canopee display and micro-labels.
-7. No exclamation marks anywhere. The display banners state their section and stop.
+7. No exclamation marks anywhere. The display banners state their section and stop; the closing band says `SAY HI` and stops.
 
 Banned words: passionate, leverage, seamless, cutting-edge, journey, dynamic, robust, synergy, ninja, rockstar,
 "results-driven", "proven track record". They date the page and say nothing.
@@ -142,12 +142,32 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ---
 
-## 4. Banner I
+## 4. Section banners
 
-> SELECTED WORK
+Every section opens with an ink-black, full-bleed display band. One line, left-aligned to the shell,
+Bodoni Moda 700, `−0.03em` tracking, parchment type. The band is the section's labelling heading —
+it carries the `id` the section's `aria-labelledby` points at. The small caption-scale `h2` it
+replaced is gone; the kicker/note lines beneath it remain.
 
-Decorative — `aria-hidden="true"`, no subtitle, no chip. It names the half of the page it closes; the
-page's real `<h1>` is `BUILT, SHIPPED.` in the opening strip (§2).
+| Section | Word | Em advance | Size | At 390 / 768 / 1200 / 1440 |
+|---|---|---|---|---|
+| Work grid | `SELECTED WORK` | 8.45 | 5.62cqw | 21 / 41 / 63 / 76px |
+| About | `ABOUT` | 3.49 | 13.60cqw | 50 / 98 / 153 / 184px |
+| Stack | `STACK` | 3.29 | 14.41cqw | 53 / 104 / 163 / 195px |
+| Experience | `THE RECORD` | 6.38 | 7.45cqw | 27 / 54 / 84 / 101px |
+| Credentials | `PAPER TRAIL` | 6.53 | 7.27cqw | 27 / 53 / 82 / 99px |
+
+Sizes are half the old full-measure fill (owner request, Nov 2026). `cqw` of the shell content box —
+the line never wraps and never clips horizontally.
+
+**Shrink on scroll:** a GSAP `ScrollTrigger` scrubs each band from display size down to a slim
+caption bar (26px, `0.14em` tracking) as it travels from the lower viewport to
+centre screen; scrolling back up grows it again. Without JS or under `prefers-reduced-motion` the
+band stays at display size. Print replaces the band with the same words as a plain caption-scale
+charcoal label (no ink fill). Vertical padding is minimal by design — the black sits close around
+the type.
+
+The banner words state their section and stop. No subtitle, no chip.
 
 ---
 
@@ -172,12 +192,16 @@ not through a claim set in display type.
 
 ---
 
-## 6. Banner II
+## 6. Closing banner
 
-> THE RECORD
+> SAY HI
 
-Decorative, `aria-hidden="true"`, no subtitle. It opens the technical half of the page. The words repeat the
-Experience section label (§8) deliberately — one names the half, the other marks its rows.
+Full-bleed ink-black band below the footer — the page's last element. The whole band is a
+`mailto:denyrianto@outlook.com` link; `aria-label` spells out the destination for screen readers.
+Bodoni Moda 700, `14.6cqw`, parchment type, centred; a Lucide `arrow-up-right` sits in the
+top-right corner. Hover and `:focus-visible` shift the word and the arrow to Ember Orange and the
+focus outline keeps the band keyboard-visible. Print hides it — a mailto is dead weight on paper.
+Decorative-feeling, functional in fact: it is the final call to action.
 
 ---
 
@@ -262,7 +286,7 @@ Small kicker beneath: `Education, GPA, five certifications.`
 
 ## 10. Contact / footer
 
-**Banner III *(not built unless asked)*:** `SAY HI`
+**The closing banner lives in §6** — `SAY HI`, built (Nov 2026).
 
 **Left column — link list, each label is the destination:**
 
@@ -348,7 +372,7 @@ Alt text describes what is visible, not the project's value.
 | SatuSehat card | `Hospital patient record screen with national health platform integration status.` |
 | Mobile app card | `Cross-platform mobile app screens on a phone frame.` |
 | Stamp seal | `Decorative postage stamp reading Deny Rianto, Semarang, 2026.` |
-| Banner text | none — `aria-hidden`, decorative |
+| Banners | none — real text in the DOM (heading / link), nothing to describe |
 
 Write the real alt after the screenshot is chosen; the above are placeholders that already describe the intended shot.
 Card plates render `alt=""` on purpose: the title, description, and metadata already say what the project is, and

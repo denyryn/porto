@@ -1,12 +1,17 @@
 ---
+import SectionBanner from "./SectionBanner.astro";
 import SectionHead from "./SectionHead.astro";
 import { stack, stackTiers } from "../constants/profile";
 ---
 
-<section id="stack" class="shell py-[28px] md:py-[43px]" aria-labelledby="stack-title">
-  <SectionHead id="stack-title" label={stack.label} kicker={stack.kicker} note={stack.note} />
+<section id="stack" aria-labelledby="stack-title">
+  {/* Calibrated: advances 3.294em → 95 ÷ 3.294. */}
+  <SectionBanner word={stack.label} id="stack-title" advance={3.294} />
 
-  <ul class="mt-[22px] border-t border-ink-black">
+  <div class="shell py-[28px] md:py-[43px]">
+    <SectionHead kicker={stack.kicker} note={stack.note} />
+
+    <ul class="mt-[22px] border-t border-ink-black">
     {
       stackTiers.map((tier) => (
         <li
@@ -22,7 +27,8 @@ import { stack, stackTiers } from "../constants/profile";
         </li>
       ))
     }
-  </ul>
+    </ul>
+  </div>
 </section>
 
 <style>

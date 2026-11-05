@@ -65,6 +65,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-parchment);
     color: var(--color-ink-black);
@@ -76,6 +81,13 @@
     font-optical-sizing: auto;
     font-kerning: normal;
     font-variant-ligatures: common-ligatures contextual;
+  }
+
+  /* Chrome mis-instances Bodoni Moda's opsz axis for weight 700 at display
+     sizes: glyphs double-paint, offset, reading as a misregistered print.
+     Use the true bold instance instead. */
+  .font-display {
+    font-optical-sizing: none;
   }
 
   /* Ragged-right display type; balance stops one-word last lines. */
@@ -172,11 +184,25 @@
     padding-top: 16px;
   }
 
-  /* The cqw-sized ink bands cannot be calibrated for the wider print
-     measure without clipping, and the sections carry their own labels.
-     They are replaced by the hairline section rules below. */
-  main > div[aria-hidden="true"] {
-    display: none;
+  /* The cqw-sized ink bands are screen-only; they print as the plain
+     caption-scale section labels they collapse into on scroll, so the
+     printed page keeps its section names without the fills. The closing
+     mailto band prints not at all. */
+  .section-banner {
+    background: transparent !important;
+  }
+
+  .section-banner .banner-line {
+    font-size: 14px !important;
+    line-height: 1 !important;
+    letter-spacing: 0.14em !important;
+    color: var(--color-charcoal-deep) !important;
+    padding-block: 0 !important;
+    white-space: normal !important;
+  }
+
+  .closing-banner {
+    display: none !important;
   }
 
   /* Page composition: opening + work grid | about + stack | experience |

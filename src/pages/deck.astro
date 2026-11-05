@@ -258,16 +258,6 @@ const byline = [site.name, site.jobTitle, site.location].join(" · ");
     print-color-adjust: exact;
   }
 
-  /* Chrome's optical-size instancing on Bodoni Moda double-paints weight 700
-     at display sizes: the glyph comes out twice, offset, and reads as a
-     misregistered print. Turning the axis off makes it use the real bold
-     instance. Scoped to the deck so the live site's heading look is unchanged. */
-  section h1,
-  section h2,
-  section h3 {
-    font-optical-sizing: none;
-  }
-
   @media screen {
     body {
       background-color: var(--color-bone-cream);

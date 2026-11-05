@@ -1,17 +1,19 @@
 ---
 import OpeningStrip from "./OpeningStrip.astro";
 import ProjectCard from "./ProjectCard.astro";
+import SectionBanner from "./SectionBanner.astro";
 import { projects } from "../constants/projects";
 ---
 
-<section
-  id="work"
-  aria-labelledby="work-title"
-  class="shell pt-[28px] pb-[28px] md:pt-[43px] md:pb-[43px]"
->
-  <OpeningStrip />
+<section id="work" aria-labelledby="work-title">
+  <div class="shell pt-[28px] pb-[28px] md:pt-[43px] md:pb-[43px]">
+    <OpeningStrip />
+  </div>
 
-  <div class="project-grid mt-[43px]">
+  {/* Calibrated: advances 8.454em in the display face → 95 ÷ 8.454. */}
+  <SectionBanner word="SELECTED WORK" advance={8.454} />
+
+  <div class="shell project-grid mt-[43px] pb-[28px] md:pb-[43px]">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 </section>
