@@ -6,6 +6,9 @@
 
 /* Page rules. The stamp, tokens and Floor rules live in base.css and tokens.css. */
 html, body { overflow-x: clip; }
+/* Reserve the scrollbar track permanently so opening the fullscreen menu
+   (overflow hidden) cannot shift the header or the toggle. */
+html { scrollbar-gutter: stable; }
 
 /* Terminal bar nav: one line, edge-aligned. */
 .site-nav {

@@ -22,7 +22,7 @@ export const projects: Project[] = [
     plate: "INERTIA",
     description:
       "Sole developer on an enterprise-grade national competition system served Indonesia-wide: Laravel, Inertia.js, and React. 90% complete in the first week, with vendor APIs integrated alongside. Frontend and backend work cut overall app speed by 90%.",
-    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 to Nov 2026",
+    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 - Nov 2026",
   },
   {
     title: "Enterprise Task Distribution & Document Processing Platform",
