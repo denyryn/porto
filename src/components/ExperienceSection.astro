@@ -5,8 +5,10 @@ import { experience, roles } from "../constants/profile";
 
 <section id="experience" class="section">
   <div class="container">
-    <h2 class="section__title">{experience.label}</h2>
-    <SectionHead kicker={experience.kicker} />
+    <div class="section__head">
+      <h2 class="section__title">{experience.label}</h2>
+      <SectionHead kicker={experience.kicker} />
+    </div>
 
     <ol class="ledger ledger--roles">
       {
