@@ -14,7 +14,7 @@ const multi = images.length > 1;
 ---
 
 <div
-  class:list={["relative w-full overflow-hidden bg-bone-cream", className]}
+  class:list={["relative w-full overflow-hidden bg-paper-2", className]}
   data-carousel={multi ? "" : undefined}
 >
   {
@@ -47,7 +47,7 @@ const multi = images.length > 1;
   }
   {
     word && (
-      <p class="absolute bottom-[10px] left-[10px] bg-parchment px-[6px] py-[3px] font-display text-[clamp(17px,2vw,26px)] font-bold uppercase leading-[0.8] tracking-[-0.03em] text-ink-black">
+      <p class="absolute bottom-[10px] left-[10px] bg-paper-3 px-[8px] py-[4px] font-display text-[clamp(17px,2vw,26px)] leading-none text-ink">
         {word}
       </p>
     )
@@ -55,12 +55,12 @@ const multi = images.length > 1;
   {
     /* Kicker keeps the bottom-left corner; controls own the bottom-right. */
     multi && (
-      <div class="print:hidden absolute bottom-[10px] right-[10px] flex items-stretch border border-ink-black bg-parchment">
+      <div class="print:hidden absolute bottom-[10px] right-[10px] flex items-stretch rounded-pill border border-rule bg-paper-2">
         <button
           type="button"
           data-carousel-step="-1"
           aria-label="Previous image"
-          class="flex h-10 w-10 items-center justify-center border-r border-ink-black bg-parchment text-ink-black transition-colors duration-100 hover:bg-bone-cream focus-visible:outline-offset-[-3px]"
+          class="flex h-10 w-10 items-center justify-center rounded-l-pill border-r border-rule text-ink transition-colors duration-100 hover:bg-paper-3 focus-visible:outline-offset-[-3px]"
         >
           <svg
             viewBox="0 0 16 16"
@@ -78,7 +78,7 @@ const multi = images.length > 1;
         <p
           data-carousel-status
           aria-live="polite"
-          class="flex min-w-[44px] items-center justify-center border-r border-ink-black px-[6px] text-[12px] leading-none tracking-[0.06em] tabular-nums text-ink-black"
+          class="flex min-w-[44px] items-center justify-center border-r border-rule px-[6px] text-[12px] leading-none tabular-nums text-ink"
         >
           {`1 / ${images.length}`}
         </p>
@@ -87,7 +87,7 @@ const multi = images.length > 1;
           type="button"
           data-carousel-step="1"
           aria-label="Next image"
-          class="flex h-10 w-10 items-center justify-center bg-parchment text-ink-black transition-colors duration-100 hover:bg-bone-cream focus-visible:outline-offset-[-3px]"
+          class="flex h-10 w-10 items-center justify-center rounded-r-pill text-ink transition-colors duration-100 hover:bg-paper-3 focus-visible:outline-offset-[-3px]"
         >
           <svg
             viewBox="0 0 16 16"

@@ -1,0 +1,68 @@
+/* Hallmark · shape: Index-First · genre: modern-minimal · theme: Console (deal 1/3, seed dark-grayish-developer-portfolio-fb02·8c3581b4·2026-12-19·r0) · redesign: full
+ * hero: Banner · nav: edge-aligned terminal bar (swap from floating pill: square-corner material) · footer: colophon block · imagery: photograph 1, duotone · signature: the work index as a measured readout
+ * console: graphite · axes: dark/mono-display/electric-blue · posture: restrained · contrast: pass · fold: pass · draw: 449564 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, the index reads as a generic dev portfolio until the measured columns and the real client/year facts carry it; led with the record, not a feature list */
+/* Hallmark · hero-review: fix · 4 findings · 2 resolved (redundant nav toggle, wrap inconsistency) · 2 answered (generic tagline is the owner's words, kept; the signature index opens immediately below the Banner fold) */
+/* Hallmark · reworded "katresna creations", "histora", "wecom", "authentia", "contact" to sentence case under the mono display · the new section heads carry the labels directly */
+/* Hallmark · dropped about-title, credentials-title, experience-title, stack-title · the new section head elements carry the labels directly */
+/* Hallmark · finish-review: fix · 4 findings · 4 resolved (phone index overlap, byline dots, one surface-rung change, the closing mailto action restored) · generic heads left as the owner's words */
+@font-face {
+  font-family: "OpenTUI Mono";
+  src: url("/fonts/openmono-regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-017F, U+2010-2029, U+202F-2064, U+2190-21FF, U+2212, U+2500-25FF, U+2713, U+2715-2717, U+FFFD;
+}
+@font-face {
+  font-family: "OpenTUI Mono";
+  src: url("/fonts/openmono-regular-rest.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0180-03A1, U+03A4-03C2, U+03C4-03FF, U+0531-058F, U+1D00-1DBF, U+1E00-1FFE, U+2071, U+207A-207F, U+2082-209C, U+2100-2121, U+2124-218B, U+2200-2210, U+2213-2218, U+221F-2247, U+2249-225F, U+2261-2263, U+22C6-22EE, U+2304-2317, U+266D, U+266F, U+2731, U+2736, U+274C, U+27E6-27EB, U+2987-2988, U+2A00, U+2C60-2C7F, U+A720-A7FF, U+AB30-AB6B, U+FB01-FB02, U+1D538-1D56B;
+}
+@font-face {
+  font-family: "OpenTUI Mono";
+  src: url("/fonts/openmono-bold-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-017F, U+2010-2029, U+202F-2064, U+2190-21FF, U+2212, U+2500-25FF, U+2713, U+2715-2717, U+FFFD;
+}
+@font-face {
+  font-family: "OpenTUI Mono";
+  src: url("/fonts/openmono-bold-rest.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0180-03A1, U+03A4-03C2, U+03C4-03FF, U+0531-058F, U+1D00-1DBF, U+1E00-1FFE, U+2071, U+207A-207F, U+2082-209C, U+2100-2121, U+2124-218B, U+2200-2210, U+2213-2218, U+221F-2247, U+2249-225F, U+2261-2263, U+22C6-22EE, U+2304-2317, U+266D, U+266F, U+2731, U+2736, U+274C, U+27E6-27EB, U+2987-2988, U+2A00, U+2C60-2C7F, U+A720-A7FF, U+AB30-AB6B, U+FB01-FB02, U+1D538-1D56B;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; font-synthesis: none; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums slashed-zero; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: duotone paper-3 ink */
+[data-slot]:has(> img) { isolation: isolate; background: var(--color-ink); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-paper-3); mix-blend-mode: lighten; pointer-events: none; }

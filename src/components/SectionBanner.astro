@@ -3,42 +3,15 @@ interface Props {
   word: string;
   /** Present when the band is the section's labelling heading (aria-labelledby target). */
   id?: string;
-  /** Em advance of the word in the display face at −0.03em — sets font-size to ~half the measure. */
-  advance: number;
+  /** Kept for API compatibility; the band is a plain dark band now. */
+  advance?: number;
 }
 
-const { word, id, advance } = Astro.props;
-const fontSize = (47.5 / advance).toFixed(2);
+const { word, id } = Astro.props;
 ---
 
-<div class="section-banner w-full overflow-clip bg-ink-black">
-  <div class="shell @container">
-    <h2
-      id={id}
-      data-banner
-      class="banner-line font-display font-bold uppercase whitespace-nowrap pb-0 pt-0 text-parchment"
-      style={`--banner-fs:${fontSize}cqw`}
-    >
-      {word}
-    </h2>
+<div class="band">
+  <div class="container band__inner">
+    <h2 id={id}>{word}</h2>
   </div>
 </div>
-
-<style>
-  /* Scroll-driven shrink: motion.ts scrubs --s from 0 to 1 as the band
-     travels from the lower viewport to centre screen. The y-spacing stays
-     minimal at every point of the scrub (pt 0, pb just covers the ink
-     overshoot below the baseline); --s only shrinks the type. Without JS
-     (or under prefers-reduced-motion) --s stays 0 and the band renders
-     full-size. */
-  .section-banner {
-    contain: layout style;
-  }
-
-  .banner-line {
-    --s: 0;
-    font-size: calc(var(--banner-fs) * (1 - var(--s)) + 26px * var(--s));
-    line-height: 1;
-    letter-spacing: calc(-0.03em * (1 - var(--s)) + 0.14em * var(--s));
-  }
-</style>

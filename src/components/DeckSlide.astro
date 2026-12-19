@@ -8,7 +8,7 @@ interface Props {
   total?: number;
 }
 
-const { index, label = site.wordmark, total = 14 } = Astro.props;
+const { index, label = site.name, total = 14 } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
 const host = new URL(site.origin).host;
 ---
@@ -18,26 +18,26 @@ const host = new URL(site.origin).host;
       fragment it at the boundary, and the print path then paints the text
       twice — the doubled, misregistered glyphs that showed up in the deck PDF.
       Two pixels of slack keeps the sheet whole; the strip at the bottom prints
-      parchment, because body carries the same colour. */}
-  class="relative flex h-[718px] w-[1280px] flex-col overflow-hidden bg-parchment px-[64px] pt-[44px] pb-[34px] font-body text-ink-black"
+      paper, because body carries the same colour. */}
+  class="relative flex h-[718px] w-[1280px] flex-col overflow-hidden bg-paper px-[64px] pt-[44px] pb-[34px] font-body text-ink"
 >
   <div
-    class="flex items-baseline justify-between text-[11px] uppercase leading-none tracking-[0.18em] text-charcoal-deep"
+    class="flex items-baseline justify-between text-sm leading-none text-muted"
   >
     <span>{label}</span>
     <span class="tabular-nums">{pad(index)} / {pad(total)}</span>
   </div>
 
-  <div class="mt-[13px] border-t border-ink-black"></div>
+  <div class="mt-[13px] border-t border-rule"></div>
 
   <div class="flex min-h-0 flex-1 flex-col pt-[26px]">
     <slot />
   </div>
 
-  <div class="mt-[18px] border-t border-ink-black"></div>
+  <div class="mt-[18px] border-t border-rule"></div>
 
   <div
-    class="mt-[10px] flex items-baseline justify-between text-[10px] uppercase leading-none tracking-[0.18em] text-charcoal-deep"
+    class="mt-[10px] flex items-baseline justify-between text-xs leading-none text-muted"
   >
     <span>{site.name}</span>
     <span>{host}</span>
@@ -56,7 +56,7 @@ const host = new URL(site.origin).host;
 
   @media screen {
     section + section {
-      margin-top: 22px;
+      margin-top: 24px;
     }
   }
 </style>

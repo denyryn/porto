@@ -28,7 +28,7 @@ const summary =
     <main class="cv">
       <header class="cv-head">
         <h1>Deny Rianto</h1>
-        <p class="cv-role">Fullstack Engineer · DevOps · Semarang, Indonesia</p>
+        <p class="cv-role">Fullstack Engineer, Semarang, Indonesia</p>
         <ul class="cv-contact">
           {
             contacts.map((contact) => (
@@ -56,7 +56,7 @@ const summary =
               </div>
               <p class="cv-org">{role.org}</p>
               <p>{role.line}</p>
-              <p class="cv-stack">{role.stack.join(" · ")}</p>
+              <p class="cv-stack">{role.stack.join(", ")}</p>
             </article>
           ))
         }
@@ -69,7 +69,7 @@ const summary =
             stackTiers.map((tier) => (
               <div>
                 <dt>{tier.tier}</dt>
-                <dd>{tier.skills.join(" · ")}</dd>
+                <dd>{tier.skills.join(", ")}</dd>
               </div>
             ))
           }
@@ -93,9 +93,7 @@ const summary =
             certifications.map((cert) => (
               <li>
                 <span>{cert.name}</span>
-                <span class="cv-dates">
-                  {cert.issuer} · {cert.date}
-                </span>
+                <span class="cv-dates">{cert.issuer}, {cert.date}</span>
               </li>
             ))
           }
@@ -114,11 +112,9 @@ const summary =
   }
 
   body {
-    background-color: var(--color-parchment);
-    color: var(--color-ink-black);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-body);
-    font-weight: 300;
-    font-optical-sizing: auto;
     font-size: 10.5pt;
     line-height: 1.35;
   }
@@ -126,36 +122,36 @@ const summary =
   .cv {
     max-width: 180mm;
     margin-inline: auto;
-    padding: 24px 12px 43px;
+    padding: 24px 12px 44px;
   }
 
   .cv-head {
-    border-bottom: 1px solid var(--color-ink-black);
-    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-rule);
+    padding-bottom: 12px;
     margin-bottom: 16px;
   }
 
   h1 {
     font-family: var(--font-display);
-    font-weight: 700;
     font-size: 34pt;
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
   }
 
   .cv-role {
     margin-top: 4px;
     font-size: 11pt;
+    color: var(--color-ink-2);
   }
 
   .cv-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-top: 6px;
+    gap: 4px 16px;
+    margin-top: 8px;
     font-size: 9.5pt;
-    color: var(--color-charcoal-deep);
+    color: var(--color-muted);
   }
 
   .cv-contact a {
@@ -164,31 +160,29 @@ const summary =
   }
 
   section {
-    margin-top: 14px;
+    margin-top: 16px;
     break-inside: avoid;
   }
 
   h2 {
     font-family: var(--font-body);
-    font-size: 8.5pt;
+    font-size: 9pt;
     font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-charcoal-deep);
-    border-bottom: 1px solid var(--color-ink-black);
-    padding-bottom: 3px;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-rule);
+    padding-bottom: 4px;
     margin-bottom: 8px;
   }
 
   h3 {
-    font-family: var(--font-mid);
+    font-family: var(--font-display);
     font-size: 12.5pt;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: balance;
   }
 
   .cv-role-block {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .cv-role-head {
@@ -196,22 +190,23 @@ const summary =
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 14px;
+    gap: 4px 16px;
   }
 
   .cv-dates {
     font-size: 9pt;
     font-variant-numeric: tabular-nums;
-    color: var(--color-charcoal-deep);
+    color: var(--color-muted);
   }
 
   .cv-org {
     font-size: 10.5pt;
+    color: var(--color-ink-2);
   }
 
   .cv-stack {
     font-size: 9pt;
-    color: var(--color-charcoal-deep);
+    color: var(--color-muted);
     margin-top: 2px;
   }
 
@@ -219,15 +214,13 @@ const summary =
     display: grid;
     grid-template-columns: 62px 1fr;
     gap: 8px;
-    padding: 3px 0;
+    padding: 4px 0;
     font-size: 9.5pt;
   }
 
   .cv-stack-list dt {
-    text-transform: uppercase;
-    font-size: 8pt;
-    letter-spacing: 0.12em;
-    color: var(--color-charcoal-deep);
+    font-size: 9pt;
+    color: var(--color-muted);
     padding-top: 2px;
   }
 
@@ -235,9 +228,9 @@ const summary =
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 4px 14px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink-black) 25%, transparent);
-    padding: 3px 0;
+    gap: 4px 16px;
+    border-bottom: 1px solid var(--color-rule);
+    padding: 4px 0;
   }
 
   @media print {

@@ -13,12 +13,12 @@ if (menu && summary && panel) {
   const links = panel.querySelectorAll<HTMLElement>(".menu-link");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Row affordance: light parchment to ink, then the arrow slides in at the
-     row's right edge. Same tween for pointer and keyboard focus. Colours come
-     from the theme tokens, so the state cannot drift from the palette. */
+  /* Row affordance: paper to ink, then the arrow slides in at the row's right
+     edge. Same tween for pointer and keyboard focus. Colours come from the
+     theme tokens, so the state cannot drift from the palette. */
   const root = getComputedStyle(document.documentElement);
-  const ink = root.getPropertyValue("--color-ink-black").trim() || "#1d1d1b";
-  const parchment = root.getPropertyValue("--color-parchment").trim() || "#e2dedb";
+  const ink = root.getPropertyValue("--color-ink").trim();
+  const paper = root.getPropertyValue("--color-paper").trim();
 
   const arrowOf = (link: HTMLElement) =>
     link.querySelector<HTMLElement>(".menu-arrow");
@@ -50,7 +50,7 @@ if (menu && summary && panel) {
     const arrow = arrowOf(link);
     gsap.to(link, {
       backgroundColor: ink,
-      color: parchment,
+      color: paper,
       duration: reduce.matches ? 0 : 0.32,
       ease: "power2.out",
       overwrite: "auto",

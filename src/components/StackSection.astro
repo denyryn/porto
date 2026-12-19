@@ -1,40 +1,44 @@
 ---
-import SectionBanner from "./SectionBanner.astro";
 import SectionHead from "./SectionHead.astro";
 import { stack, stackTiers } from "../constants/profile";
 ---
 
-<section id="stack" aria-labelledby="stack-title">
-  {/* Calibrated: advances 3.294em → 95 ÷ 3.294. */}
-  <SectionBanner word={stack.label} id="stack-title" advance={3.294} />
+<section id="stack" class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">{stack.label}</h2>
+      <SectionHead kicker={stack.kicker} note={stack.note} />
+    </div>
 
-  <div class="shell py-[28px] md:py-[43px]">
-    <SectionHead kicker={stack.kicker} note={stack.note} />
-
-    <ul class="mt-[22px] border-t border-ink-black">
-    {
-      stackTiers.map((tier) => (
-        <li
-          data-reveal
-          class="grid gap-[7px] border-b border-ink-black py-[17px] md:grid-cols-[170px_1fr] md:gap-x-[22px]"
-        >
-          <h3 class="font-body text-[14px] uppercase leading-none tracking-[0.14em] text-charcoal-deep md:pt-[2px]">
-            {tier.tier}
-          </h3>
-          <ul class="skills flex flex-wrap items-baseline gap-x-[7px] gap-y-[2px] font-body text-[22px] leading-[1.18] tracking-[-0.025em] text-ink-black">
-            {tier.skills.map((skill) => <li>{skill}</li>)}
-          </ul>
-        </li>
-      ))
-    }
+    <ul class="ledger ledger--stack">
+      {
+        stackTiers.map((tier) => (
+          <li class="ledger__row" data-reveal>
+            <h3>{tier.tier}</h3>
+            <p class="ledger__body">{tier.skills.join(", ")}</p>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </section>
 
 <style>
-  .skills > li + li::before {
-    content: "·";
-    margin-right: 7px;
-    color: var(--color-charcoal-deep);
+  .ledger--stack .ledger__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-md);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-md);
+  }
+  .ledger--stack h3 {
+    margin: 0;
+    padding-top: var(--space-2xs);
+  }
+  @media (max-width: 60rem) {
+    .ledger--stack .ledger__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      padding-top: var(--space-lg);
+    }
   }
 </style>

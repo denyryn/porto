@@ -2,139 +2,47 @@
 import { navItems, site } from "../constants/site";
 ---
 
-<header class="relative z-30 border-b border-ink-black bg-parchment">
-  <div
-    class="shell grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[14px] py-[10px] sm:h-[58px] sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:py-0"
-  >
-    <p class="hidden font-body text-[16px] leading-none text-ink-black sm:block">
-      {site.location}
-    </p>
-
-    <a
-      href="/"
-      class="truncate font-body text-[14px] leading-none text-ink-black sm:text-center sm:text-[17px] md:text-[19px]"
-    >
-      {site.wordmark}
-    </a>
-
-    <details class="menu relative justify-self-end">
-      <summary
-        class="menu-toggle flex h-[38px] w-[38px] cursor-pointer list-none flex-col items-center justify-center gap-[5px]"
-        aria-label="Menu"
-      >
-        <span class="block h-px w-[22px] bg-ink-black"></span>
-        <span class="block h-px w-[22px] bg-ink-black"></span>
-        <span class="block h-px w-[22px] bg-ink-black"></span>
-      </summary>
-
-      <nav aria-label="Sections" class="menu-panel">
-        <ul class="flex flex-col">
-          {
-            navItems.map((item) => (
-              <li>
-                <a href={item.href} class="menu-link font-body text-ink-black">
-                  {item.label}
-                  <span class="menu-arrow" aria-hidden="true"></span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </details>
+<header class="site-nav">
+  <div class="container site-nav__inner">
+    <a href="/" class="wordmark" aria-label="{site.name}, home">{site.name}</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        {
+          navItems.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))
+        }
+      </ul>
+      <button class="btn btn--quiet nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </nav>
   </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Sections" hidden>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
 
-<script>
-  import "../scripts/menu";
-</script>
-
 <style>
-  .menu-toggle::-webkit-details-marker {
-    display: none;
-  }
-
-  .menu-toggle::marker {
-    content: "";
-  }
-
-  .menu[open] .menu-toggle {
-    background-color: var(--color-bone-cream);
-  }
-
-  /* Open state reads as a close control. */
-  .menu[open] .menu-toggle span:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
-  }
-  .menu[open] .menu-toggle span:nth-child(2) {
-    opacity: 0;
-  }
-  .menu[open] .menu-toggle span:nth-child(3) {
-    transform: translateY(-6px) rotate(-45deg);
-  }
-  .menu-toggle span {
-    transition: transform 120ms linear, opacity 120ms linear;
-  }
-
-  header {
-    --header-h: 58px;
-    --menu-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='white' stroke-width='1'%3E%3Cpath d='M5 19 19 5M8 5h11v11'/%3E%3C/svg%3E");
-  }
-
-  /* The fullscreen panel meets the header flush; the hairline would otherwise
-     draw a line across the top of the takeover. Transparent, not removed, so the
-     1px of border box keeps the panel's offset landing exactly. */
-  header:has(.menu[open]) {
-    border-bottom-color: transparent;
-  }
-
-  /* The menu is the screen, not a dropdown — at every width. Phone and desktop
-     get the same takeover; only the type and row rhythm grow with the viewport
-     (32px rows on mobile, 64px at 1440). */
-  .menu-panel {
-    position: fixed;
-    inset: calc(var(--header-h) + 1px) 0 0;
-    z-index: 20;
-    padding: clamp(22px, 2.4vw, 34px) 0
-      calc(22px + env(safe-area-inset-bottom));
-    background-color: var(--color-parchment);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .menu-panel ul {
-    border-top: 1px solid var(--color-ink-black);
-  }
-
-  .menu-link {
-    position: relative;
-    display: block;
-    padding-block: clamp(17px, 2.2vw, 28px);
-    padding-inline: var(--shell-pad);
-    border-bottom: 1px solid var(--color-ink-black);
-    font-size: clamp(32px, 4vw + 6px, 64px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  /* The picked row inverts to ink and grows a thin arrow on the far right.
-     GSAP owns both tweens (scripts/menu.ts); CSS only lays out the arrow, so
-     the row stays light until the pointer or keyboard lands on it. */
-  .menu-arrow {
-    position: absolute;
-    top: 50%;
-    right: var(--shell-pad);
-    width: 1em;
-    height: 1em;
-    /* Masked, not an SVG file: the arrow inherits the row's text colour. */
-    background-color: currentColor;
-    -webkit-mask: var(--menu-arrow) center / contain no-repeat;
-    mask: var(--menu-arrow) center / contain no-repeat;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  :global(html.menu-open) {
-    overflow: hidden;
-  }
+  .mobile-nav { border-top: 1px solid var(--color-rule); background: var(--color-paper); padding: var(--space-md) var(--gutter); }
+  .mobile-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
+  .mobile-nav a { color: var(--color-ink-2); font-size: var(--text-md); text-decoration: none; }
 </style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const panel = document.querySelector<HTMLElement>('#mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (panel) panel.hidden = open;
+  });
+  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+  }));
+</script>

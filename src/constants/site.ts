@@ -50,7 +50,7 @@ export const hero = {
     "Fullstack engineer in Semarang, Indonesia. Two years shipping web and mobile products end to end. Schema, API, container, deploy.",
   portrait: {
     src: "/images/portrait.webp",
-    alt: "Stylised portrait of Deny Rianto against a warm parchment background.",
+    alt: "Stylised portrait of Deny Rianto against a dark graphite background.",
   },
   downloads: [
     { label: "Download CV (PDF)", href: "/resume.pdf" },
@@ -64,9 +64,11 @@ export const bio = {
   byline: "Deny Rianto · fullstack engineer · Semarang, ID",
 };
 
-/* Colophon names the faces actually shipped, not the unlicensed originals. */
+/* Colophon names the faces actually shipped, not the unlicensed originals.
+   Note: site.wordmark below is comma-joined, not middle-dot joined; it is no
+   longer used in the new header or footer. */
 export const colophon =
-  "Set in Bodoni Moda and Source Serif 4. Written, built, deployed, and maintained by one pair of hands.";
+  "Set in OpenTUI Mono and Inter. Written, built, deployed, and maintained by one pair of hands.";
 
 export const copyright =
   "© 2026 Deny Rianto. Cookieless, aggregate page counts only.";

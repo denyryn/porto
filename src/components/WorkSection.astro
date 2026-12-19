@@ -1,42 +1,15 @@
 ---
-import OpeningStrip from "./OpeningStrip.astro";
 import ProjectCard from "./ProjectCard.astro";
-import SectionBanner from "./SectionBanner.astro";
 import { projects } from "../constants/projects";
 ---
 
-<section id="work" aria-labelledby="work-title">
-  <div class="shell pt-[28px] pb-[28px] md:pt-[43px] md:pb-[43px]">
-    <OpeningStrip />
-  </div>
-
-  {/* Calibrated: advances 8.454em in the display face → 95 ÷ 8.454. */}
-  <SectionBanner word="SELECTED WORK" advance={8.454} />
-
-  <div class="shell project-grid mt-[43px] pb-[28px] md:pb-[43px]">
-    {projects.map((project) => <ProjectCard project={project} />)}
+<section id="work" class="section" aria-labelledby="work-heading">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="work-heading" class="section__title">Selected work</h2>
+    </div>
+    <ol class="index">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </ol>
   </div>
 </section>
-
-<style>
-  /* Scoped media queries: a custom `wide:` breakpoint emits before Tailwind's
-     `md:` block, so `md:grid-cols-2 wide:grid-cols-3` silently stays 2-up. */
-  .project-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 43px 22px;
-  }
-
-  @media (min-width: 768px) {
-    .project-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .project-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-  }
-</style>

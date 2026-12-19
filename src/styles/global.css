@@ -1,274 +1,170 @@
 @import "tailwindcss";
-
-/* Self-hosted faces. Canopee / Editorial New / Domaine Display are unlicensed;
-   substitutes per docs/PLAN.md §7. No CDN, no runtime requests. */
-@import "@fontsource-variable/bodoni-moda/standard.css";
-@import "@fontsource-variable/source-serif-4/standard.css";
-@import "@fontsource-variable/playfair-display/index.css";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 @import "lenis/dist/lenis.css";
 
-@theme {
-  /* Colors — DESIGN.md tokens */
-  --color-parchment: #e2dedb;
-  --color-bone-cream: #cdc6be;
-  --color-ink-black: #1d1d1b;
-  --color-charcoal: #69645f;
-  /* Muted text only. Charcoal (#69645f) is 4.38:1 on parchment: under the 4.5:1
-     floor for text, so text uses this darkened step instead. */
-  --color-charcoal-deep: #5b564f;
-  --color-pure-black: #000000;
-  --color-ember-orange: #c03f13;
+/* Page rules. The stamp, tokens and Floor rules live in base.css and tokens.css. */
+html, body { overflow-x: clip; }
 
-  /* Faces */
-  --font-display: "Bodoni Moda Variable", "Bodoni Moda", Didot, "Times New Roman", serif;
-  --font-body: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
-  --font-mid: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+/* Terminal bar nav: one line, edge-aligned. */
+.site-nav {
+  position: relative;
+  z-index: var(--z-sticky-nav);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+.site-nav__inner {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--color-accent); }
+.nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.site-nav .nav-toggle { display: none; }
 
-  /* Type scale — DESIGN.md */
-  --text-caption: 14px;
-  --text-caption--line-height: 1.18;
-  --text-caption--letter-spacing: -0.27px;
-  --text-body-sm: 16px;
-  --text-body-sm--line-height: 1.27;
-  --text-body-sm--letter-spacing: -0.16px;
-  --text-body: 17px;
-  --text-body--line-height: 1.27;
-  --text-body--letter-spacing: -0.3px;
-  --text-subheading: 22px;
-  --text-subheading--line-height: 1.18;
-  --text-subheading--letter-spacing: -0.55px;
-  --text-heading-sm: 32px;
-  --text-heading-sm--line-height: 1.11;
-  --text-heading-sm--letter-spacing: -0.96px;
-  --text-heading: 65px;
-  --text-heading--line-height: 0.91;
-  --text-heading--letter-spacing: -2.08px;
-
-  /* Layout breakpoints — PLAN.md §8 (1440 / 1200 / 768) */
-  --breakpoint-wide: 1200px;
-
-  /* Shapes — DESIGN.md */
-  --radius-tag: 2.88px;
-  --radius-card: 11.52px;
-  --shadow-project: rgba(29, 29, 27, 0.2) -4px 4px 6px 0px;
-  --shadow-portrait: rgba(29, 29, 27, 0.2) -5px 3px 6px 0px;
+/* Banner hero: head, one sentence, actions, and the real portrait. */
+.hero { padding-block: var(--space-3xl) var(--space-3xl); }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.hero__title { font-size: clamp(2.75rem, 5vw + 1rem, 5.25rem); line-height: 1.04; }
+.hero__lead { margin-top: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.hero__portrait { margin: 0; aspect-ratio: 4 / 5; min-height: 600px; }
+@media (max-width: 60rem) {
+  .hero { padding-block: var(--space-2xl); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__portrait { min-height: 0; max-width: 28rem; }
+  .nav-links { display: none; }
+  .site-nav .nav-toggle { display: inline-flex; }
 }
 
-/* Layout constants (not utility namespaces) */
-:root {
-  --page-max: 1440px;
-  --section-gap: 43px;
-  --card-pad: 24px;
-  --element-gap: 14px;
-  --shell-pad: clamp(12px, 3vw, 43px);
+/* One filled primary; quiet secondaries are typographic. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-md);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
+.btn--quiet:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* Work index: the signature. Rows of measured facts, hairline-ruled. */
+.index { border-top: 1px solid var(--color-rule); }
+.index__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.index__row:hover { background: var(--color-paper-2); }
+.index__name { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.25; color: var(--color-ink); text-decoration: none; }
+.index__name:hover { color: var(--color-accent); }
+.index__meta { font-size: var(--text-sm); color: var(--color-ink-2); display: flex; flex-direction: column; gap: var(--space-2xs); }
+.index__num, .index__year { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums slashed-zero; }
+.index__desc { max-width: 65ch; margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-md); }
+@media (max-width: 60rem) {
+  .index__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .index__name, .index__desc, .index__meta, .index__year { grid-column: auto; }
 }
 
-@layer base {
-  html,
-  body {
-    overflow-x: clip;
-  }
-
-  body {
-    background-color: var(--color-parchment);
-    color: var(--color-ink-black);
-    font-family: var(--font-body);
-    font-weight: 300;
-    font-synthesis-weight: none;
-    /* Bodoni Moda and Source Serif 4 both ship an optical-size axis: hairlines
-       sharpen on banners, serifs stay sturdy at caption sizes. */
-    font-optical-sizing: auto;
-    font-kerning: normal;
-    font-variant-ligatures: common-ligatures contextual;
-  }
-
-  /* Chrome mis-instances Bodoni Moda's opsz axis for weight 700 at display
-     sizes: glyphs double-paint, offset, reading as a misregistered print.
-     Use the true bold instance instead. */
-  .font-display {
-    font-optical-sizing: none;
-  }
-
-  /* Ragged-right display type; balance stops one-word last lines. */
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-ink-black);
-    outline-offset: 3px;
-  }
-
-  /* Anchor targets clear the sticky header. */
-  [id] {
-    scroll-margin-top: 58px;
-  }
-
-  /* Kill the 300ms tap delay on touch. */
-  a,
-  button,
-  label,
-  summary {
-    touch-action: manipulation;
-  }
-
-  ::selection {
-    background-color: var(--color-ember-orange);
-    color: var(--color-parchment);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+/* Section heads and the surface ladder. */
+.section { padding-block: var(--section-gap); }
+.section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap-columns); margin-bottom: var(--space-2xl); }
+.section__title { font-size: var(--text-section); }
+.ledger { border-top: 1px solid var(--color-rule); }
+.ledger__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.ledger__row h3 { font-family: var(--font-display); font-size: var(--text-title); font-weight: 400; }
+.ledger__body { color: var(--color-ink-2); max-width: 65ch; }
+.ledger__time { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) {
+  .section { padding-block: var(--section-gap-s); }
+  .section__head { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  .ledger__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
 }
 
-@utility shell {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--shell-pad);
+/* A dark reading band, once a page. */
+.band { background: var(--color-paper-2); color: var(--color-ink); border-block: 1px solid var(--color-rule); }
+.band__inner { padding-block: var(--space-2xl); }
+.statement { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw + 0.5rem, 3.25rem); line-height: 1.15; max-width: 26ch; }
+
+/* Colophon footer: one closing line, real links, the legal line. */
+.site-footer { border-top: 1px solid var(--color-rule); padding-block: var(--space-2xl); }
+.site-footer__close { font-family: var(--font-display); font-size: var(--text-xl); max-width: 24ch; }
+.close-action__label { margin-top: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
+.close-action {
+  display: block;
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
 }
+.close-action:hover { color: var(--color-accent); }
+.close-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.site-footer__links a { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration-color: var(--color-rule); }
+.site-footer__links a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+.colophon { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
 
-/* Editorial text link — DESIGN.md "Text Link with Underline" */
-@utility link-underline {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--color-ink-black);
-  text-underline-offset: 3px;
-  transition: color 120ms linear, text-decoration-color 120ms linear;
+/* One reveal, scoped to .js so the page is visible without script. */
+.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
-  &:hover {
-    color: var(--color-pure-black);
-    text-decoration-color: var(--color-pure-black);
-  }
-}
-
-/* Perforated postage-stamp edge without images or gradients. */
-@utility stamp-edge {
-  border: 2px dotted var(--color-ink-black);
-  border-radius: var(--radius-card);
-}
-
-/* ── Print layer ──────────────────────────────────────────────────────────
-   scripts/build-pdfs.mjs prints `/` on A4 landscape at scale 0.78 with
-   backgrounds on. That gives a ~1441×1019 CSS px layout viewport and no
-   @page margin (a margin would print white, breaking the parchment bleed),
-   so every page inset comes from the padding a forced break lands on.
-   Screen styles are untouched: everything below is print-only. */
 @media print {
-  article {
-    break-inside: avoid;
-  }
-
-  /* Interactive chrome: hamburger menu, dead download links. The masthead
-     (location + wordmark) stays — it is the document's title line. */
-  .menu,
-  [data-intro] ul {
-    display: none;
-  }
-
-  body > header {
-    padding-top: 16px;
-  }
-
-  /* The cqw-sized ink bands are screen-only; they print as the plain
-     caption-scale section labels they collapse into on scroll, so the
-     printed page keeps its section names without the fills. The closing
-     mailto band prints not at all. */
-  .section-banner {
-    background: transparent !important;
-  }
-
-  .section-banner .banner-line {
-    font-size: 14px !important;
-    line-height: 1 !important;
-    letter-spacing: 0.14em !important;
-    color: var(--color-charcoal-deep) !important;
-    padding-block: 0 !important;
-    white-space: normal !important;
-  }
-
-  .closing-banner {
-    display: none !important;
-  }
-
-  /* Page composition: opening + work grid | about + stack | experience |
-     credentials + contact. Each section fits one page on its own, so a
-     forced break plus break-inside: avoid means no row, card or heading
-     is ever cut. */
-  #about,
-  #experience,
-  #credentials {
-    break-before: page;
-  }
-
-  #work,
-  #about,
-  #stack,
-  #experience,
-  #credentials,
-  #contact,
-  .project-grid {
-    break-inside: avoid;
-  }
-
-  /* Page 1: trim the opening so the whole work grid shares the sheet. */
-  #work {
-    padding-block: 22px 30px;
-  }
-
-  #work figure {
-    max-width: 320px;
-  }
-
-  #work .project-grid {
-    margin-top: 30px;
-  }
-
-  /* Separator rhythm: a full-measure hairline above each section label,
-     inset by the section's own padding, so page starts read as section
-     starts without the banners. */
-  #about::before,
-  #stack::before,
-  #experience::before,
-  #credentials::before {
-    content: "";
-    display: block;
-    border-top: 1px solid var(--color-ink-black);
-    margin-bottom: 22px;
-  }
-
-  /* Rows never split across pages. */
-  #stack > ul > li,
-  #experience li,
-  #credentials li {
-    break-inside: avoid;
-  }
-
-  /* Footer closes the sheet: the four links run as one editorial row
-     beside the stamp instead of a stranded vertical list. */
-  #contact > div {
-    align-items: end;
-  }
-
-  #contact ul {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 22px;
-    row-gap: 10px;
-  }
+  .site-nav, .hero__actions, .band { display: none !important; }
+  body { background: var(--color-paper); color: var(--color-ink); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .section { padding-block: var(--space-lg); break-inside: avoid; }
+  .index__row, .ledger__row { break-inside: avoid; }
 }

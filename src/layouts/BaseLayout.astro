@@ -43,7 +43,7 @@ const personSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#e2dedb" />
+    <meta name="theme-color" content="#17171c" />
     <meta name="author" content={site.name} />
     <meta name="google-site-verification" content="A8ljJQJ7WPG7Svn_kpBk-fGavX1YOpiTqAXKncGnKMc" />
 
@@ -65,13 +65,11 @@ const personSchema = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(personSchema)}
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <slot />
     <script>
       import "../scripts/motion";
@@ -80,27 +78,21 @@ const personSchema = {
   </body>
 </html>
 
+<style is:global>
+  html, body { overflow-x: clip; }
+</style>
+
 <style>
-  .skip-link {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    z-index: 100;
-    padding: 10px 14px;
-    background-color: var(--color-ink-black);
-    color: var(--color-parchment);
+  .skip {
+    position: absolute;
+    left: var(--space-md);
+    top: calc(-1 * var(--space-3xl));
+    z-index: var(--z-toast);
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-body);
-    font-size: 16px;
-    transform: translateY(-160%);
   }
-
-  .skip-link:focus {
-    transform: translateY(0);
-  }
-
-  @media print {
-    .skip-link {
-      display: none;
-    }
-  }
+  .skip:focus-visible { top: var(--space-md); }
+  @media print { .skip { display: none; } }
 </style>

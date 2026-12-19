@@ -1,5 +1,4 @@
 ---
-import Plate from "./Plate.astro";
 import type { Project } from "../types/content";
 
 interface Props {
@@ -7,53 +6,26 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const images = project.images ?? [];
-const hasVisual = images.length > 0;
+const parts = project.meta.split(" · ");
+const role = parts[0] ?? "";
+const client = parts[1] ?? "";
+const year = parts[2] ?? "";
 ---
 
-<article data-reveal class="flex flex-col gap-[14px]">
-  {
-    hasVisual ? (
-      <Plate
-        images={images}
-        word={project.plate}
-        class="aspect-[4/3] shadow-project"
-      />
-    ) : (
-      /* NDA work gets no visual; a stack kicker keeps the card's rhythm. */
-      <p class="border-t border-ink-black pt-[9px] font-body text-[12px] uppercase leading-none tracking-[0.14em] text-charcoal-deep">
-        {project.plate}
-      </p>
-    )
-  }
-
-  <h3
-    class="font-body text-[20px] font-light leading-[1.15] tracking-[-0.02em] text-ink-black"
-  >
-    {project.title}
-  </h3>
-
-  <p
-    class="font-body text-[16px] leading-[1.27] tracking-[-0.01em] text-ink-black"
-  >
-    {project.description}
-  </p>
-
-  <p
-    class:list={[
-      "font-body text-[14px] leading-[1.18] tracking-[-0.02em] text-charcoal-deep",
-      /* Image cards pin the meta row so it aligns across the grid row. */
-      hasVisual && "mt-auto",
-    ]}
-  >
-    {project.meta}
+<li data-reveal class="index__row">
+  <div>
     {
-      project.href && (
-        <>
-          <span aria-hidden="true"> · </span>
-          <a class="link-underline" href={project.href}>{project.hrefLabel}</a>
-        </>
+      project.href ? (
+        <a class="index__name" href={project.href}>{project.title}</a>
+      ) : (
+        <h3 class="index__name">{project.title}</h3>
       )
     }
-  </p>
-</article>
+    <p class="index__desc">{project.description}</p>
+  </div>
+  <div class="index__meta">
+    <span>{role}</span>
+    <span>{client}</span>
+  </div>
+  <span class="index__year">{year}</span>
+</li>

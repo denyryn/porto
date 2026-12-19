@@ -1,62 +1,25 @@
 ---
 import { site } from "../constants/site";
+
+interface Props {
+  /** Overrides the closing words; the whole band is still the mailto. */
+  word?: string;
+  /** Optional id on the band. */
+  id?: string;
+  /** Kept for API compatibility. */
+  advance?: number;
+}
+
+const { word = "Say hi", id } = Astro.props;
 ---
 
-{/* Closing call to action, not decoration: the whole band is the mailto. */}
 <a
   href={`mailto:${site.email}`}
-  aria-label={`Say hi — ${site.email}`}
-  class="closing-banner block w-full overflow-clip bg-ink-black"
+  aria-label={`Say hi: ${site.email}`}
+  id={id}
+  class="band block w-full"
 >
-  <span class="shell @container relative block">
-    <span
-      class="banner-word block whitespace-nowrap text-center font-display font-bold uppercase leading-[1] tracking-[-0.03em] text-parchment pb-0 pt-0"
-    >
-      SAY HI
-    </span>
-    {/* Lucide `arrow-up-right` (ISC). Decorative; the link carries the label. */}
-    <svg
-      aria-hidden="true"
-      class="closing-arrow absolute right-[clamp(14px,4vw,40px)] top-[clamp(12px,3.4vw,34px)] h-[clamp(30px,2.6cqw,44px)] w-[clamp(30px,2.6cqw,44px)] text-parchment"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <line x1="7" y1="17" x2="17" y2="7"></line>
-      <polyline points="7 7 17 7 17 17"></polyline>
-    </svg>
+  <span class="container band__inner block">
+    <span class="block font-display text-section text-ink">{word}</span>
   </span>
 </a>
-
-<style>
-  /* Calibrated in-browser against the shipped face (Bodoni Moda Variable 700,
-     tracking −0.03em): SAY HI advances 3.25em; set to half the full-measure
-     fill to match the section bands' revised weight. */
-  .banner-word {
-    font-size: 14.6cqw;
-    transition: color 150ms ease;
-  }
-
-  .closing-arrow {
-    transition: color 150ms ease, transform 150ms ease;
-  }
-
-  .closing-banner:hover .banner-word,
-  .closing-banner:focus-visible .banner-word {
-    color: var(--color-ember-orange);
-  }
-
-  .closing-banner:hover .closing-arrow,
-  .closing-banner:focus-visible .closing-arrow {
-    color: var(--color-ember-orange);
-    transform: translate(3px, -3px);
-  }
-
-  .closing-banner:focus-visible {
-    outline: 2px solid var(--color-parchment);
-    outline-offset: -2px;
-  }
-</style>

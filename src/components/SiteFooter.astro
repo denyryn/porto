@@ -1,46 +1,36 @@
 ---
-import StampSeal from "./StampSeal.astro";
 import { colophon, contacts, copyright, site } from "../constants/site";
 
 const host = new URL(site.origin).host;
 ---
 
-<footer id="contact" class="shell py-[28px] md:py-[43px]">
-  <div class="grid gap-[43px] md:grid-cols-[1fr_auto] md:items-start">
-    <div>
-      <h2 class="sr-only">Contact</h2>
-      <ul class="flex flex-col items-start gap-[10px]">
-        {
-          contacts.map((contact) => (
-            <li>
-              <a
-                href={contact.href}
-                class="link-underline font-body text-[19px] leading-none tracking-[-0.01em] text-ink-black"
-              >
-                {contact.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+<footer id="contact" class="site-footer">
+  <div class="container">
+    <p class="site-footer__close">{site.name}</p>
+    <p class="mt-[12px] text-ink-2">Available for fullstack and DevOps work.</p>
 
-    <StampSeal />
+    <p class="close-action__label">Say hello</p>
+    <a class="close-action" href={`mailto:${site.email}`}>{site.email}</a>
+
+    <ul class="site-footer__links">
+      {
+        contacts.map((contact) => (
+          <li>
+            <a href={contact.href}>{contact.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="colophon">{colophon}</p>
+    <p class="colophon">{copyright}</p>
   </div>
-
-  <div class="mt-[43px] border-t border-ink-black pt-[17px] text-center">
-    <p class="font-body text-caption text-charcoal-deep">{colophon}</p>
-    <p class="mt-[7px] font-body text-caption text-charcoal-deep">
-      {copyright}
-    </p>
-  </div>
-
-  <p class="running-foot">{site.wordmark} · {host}</p>
+  <p class="running-foot">{site.name}, {host}</p>
 </footer>
 
 <style>
-  /* Screen keeps the colophon as the only closing line. Print repeats the
-     foot on every sheet so a page read on its own still says whose it is. */
+  /* Print repeats a quiet foot on every sheet so a page read on its own still
+     says whose it is. Sentence case, body face, no tracking. */
   .running-foot {
     display: none;
   }
@@ -54,9 +44,7 @@ const host = new URL(site.origin).host;
       text-align: center;
       font-family: var(--font-body);
       font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--color-charcoal-deep);
+      color: var(--color-muted);
     }
   }
 </style>

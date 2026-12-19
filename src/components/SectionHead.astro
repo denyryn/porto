@@ -7,19 +7,15 @@ interface Props {
 const { kicker, note } = Astro.props;
 ---
 
-<div class="flex flex-col gap-[9px]">
+<div class="flex flex-col gap-[8px]">
   {
     kicker && (
-      <p class="font-body text-[19px] leading-[1.18] tracking-[-0.02em] text-ink-black">
-        {kicker}
-      </p>
+      <p class="text-ink-2">{kicker}</p>
     )
   }
   {
     note && (
-      <p class="font-body text-[14px] leading-[1.18] tracking-[-0.02em] text-charcoal-deep">
-        {note}
-      </p>
+      <p class="text-sm text-muted">{note}</p>
     )
   }
 </div>

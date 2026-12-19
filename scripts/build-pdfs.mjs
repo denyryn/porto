@@ -11,7 +11,11 @@ import { chromium } from "playwright";
 
 const base = process.argv[2] ?? "http://localhost:4321";
 
-const browser = await chromium.launch({ channel: "chrome" });
+/* Prefer the system Chrome channel; fall back to a locally installed
+   Chromium binary when Chrome is not present. */
+const browser = await chromium
+  .launch({ channel: "chrome" })
+  .catch(() => chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium" }));
 const context = await browser.newContext({ javaScriptEnabled: false });
 const page = await context.newPage();
 
