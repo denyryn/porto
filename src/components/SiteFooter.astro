@@ -2,39 +2,66 @@
 import { colophon, contacts, copyright, site } from "../constants/site";
 
 const host = new URL(site.origin).host;
+const socials = contacts.filter((contact) => !contact.href.startsWith("mailto:"));
 ---
 
 <footer id="contact" class="site-footer">
   <div class="container">
-    <p class="site-footer__close">{site.name}</p>
-    <p class="mt-[12px] text-ink-2">Available for fullstack and DevOps work.</p>
+    <div class="footer__close">
+      <p class="footer__availability">Available for fullstack and DevOps work.</p>
+      <p class="footer__label">Say hello</p>
+      <a class="close-action" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
 
-    <p class="close-action__label">Say hello</p>
-    <a class="close-action" href={`mailto:${site.email}`}>{site.email}</a>
-
-    <ul class="site-footer__links">
-      {
-        contacts.map((contact) => (
-          <li>
-            <a href={contact.href}>{contact.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <p class="colophon">{colophon}</p>
-    <p class="colophon">{copyright}</p>
+    <div class="footer__meta">
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <ul class="site-footer__links">
+          {
+            socials.map((contact) => (
+              <li><a href={contact.href}>{contact.label}</a></li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer__colophon">
+        <p>{colophon}</p>
+        <p>{copyright}</p>
+      </div>
+    </div>
   </div>
   <p class="running-foot">{site.name}, {host}</p>
 </footer>
 
 <style>
-  /* Print repeats a quiet foot on every sheet so a page read on its own still
-     says whose it is. Sentence case, body face, no tracking. */
-  .running-foot {
-    display: none;
+  .footer__availability {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw + 0.5rem, 3rem);
+    line-height: 1.15;
+    max-width: 24ch;
+    color: var(--color-ink);
+  }
+  .footer__label { color: var(--color-muted); font-size: var(--text-sm); }
+
+  .footer__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap-columns);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-rule);
+    align-items: start;
+  }
+  .footer__colophon { color: var(--color-muted); font-size: var(--text-sm); display: flex; flex-direction: column; gap: var(--space-xs); }
+  .site-footer__links { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
+
+  @media (max-width: 60rem) {
+    .footer__meta { grid-template-columns: minmax(0, 1fr); }
   }
 
+  /* Print repeats a quiet foot on every sheet so a page read on its own still
+     says whose it is. Sentence case, body face, no tracking. */
+  .running-foot { display: none; }
   @media print {
     .running-foot {
       display: block;
