@@ -6,7 +6,7 @@ export const projects: Project[] = [
     plate: "NEXT",
     description:
       "A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy, the unglamorous infrastructure that keeps a small product online.",
-    meta: "Product Engineer · Katresna · 2025–Present",
+    meta: "Product Engineer · Katresna · 2025 - Present",
     href: "https://katresna.web.id",
     hrefLabel: "katresna.web.id",
   },
@@ -15,28 +15,28 @@ export const projects: Project[] = [
     plate: "GO",
     description:
       "Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a games-based national competition. Delivered ahead of schedule, with external vendor APIs integrated end to end.",
-    meta: "Fullstack & DevOps · Azura Labs · 2025–Present",
+    meta: "Fullstack & DevOps · Azura Labs · Nov 2025 - Dec 2025 & Jul 2026 - Nov 2026",
   },
   {
     title: "National Competition System",
     plate: "INERTIA",
     description:
       "Sole developer on an enterprise-grade national competition system served Indonesia-wide: Laravel, Inertia.js, and React. 90% complete in the first week, with vendor APIs integrated alongside. Frontend and backend work cut overall app speed by 90%.",
-    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Nov 2025 - Dec 2025 & Jul 2026 - Nov 2026",
+    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 to Nov 2026",
   },
   {
     title: "Enterprise Task Distribution & Document Processing Platform",
     plate: "JAVA",
     description:
       "Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Sole bugfix owner through the maintenance window, then 35% of feature delivery and three tasks taken over from other engineers.",
-    meta: "Fullstack Engineer · Azura Labs · From Nov 2025 to May 2026",
+    meta: "Fullstack Engineer · Azura Labs · Nov 2025 - May 2026",
   },
   {
     title: "SatuSehat Hospital Integration",
     plate: "LARAVEL",
     description:
       "A hospital feature wired into Indonesia’s national health platform. Laravel, jQuery, Bootstrap. The integration was the work; the screen was the easy part.",
-    meta: "Fullstack Engineer · Azura Labs · 2025–Present",
+    meta: "Fullstack Engineer · Azura Labs · 2025 - Present",
   },
   {
     title: "Cross-Platform Mobile App",
