@@ -9,9 +9,12 @@ import { hero } from "../constants/site";
       <p class="hero__lead">Two years building web systems end to end, from schema to deploy.</p>
       <div class="hero__actions">
         <a class="btn" href="#work">See the work</a>
-        <a class="btn btn--quiet" href={hero.downloads[0].href} download>Download CV</a>
-        <a class="btn btn--quiet" href={hero.downloads[1].href}>Portfolio PDF</a>
       </div>
+      <p class="hero__links">
+        <span>Elsewhere:</span>
+        <a href={hero.downloads[0].href} download>Curriculum vitae</a>
+        <a href={hero.downloads[1].href}>Portfolio deck</a>
+      </p>
     </div>
     <figure class="hero__portrait" data-slot="portrait" data-alt="Portrait of Deny Rianto">
       <img
