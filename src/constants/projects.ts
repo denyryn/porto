@@ -22,14 +22,14 @@ export const projects: Project[] = [
     plate: "INERTIA",
     description:
       "Sole developer on an enterprise-grade national competition system served Indonesia-wide: Laravel, Inertia.js, and React. 90% complete in the first week, with vendor APIs integrated alongside. Frontend and backend work cut overall app speed by 90%.",
-    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 – Present",
+    meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Nov 2025 - Dec 2025 & Jul 2026 - Nov 2026",
   },
   {
     title: "Enterprise Task Distribution & Document Processing Platform",
     plate: "JAVA",
     description:
       "Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Sole bugfix owner through the maintenance window, then 35% of feature delivery and three tasks taken over from other engineers.",
-    meta: "Fullstack Engineer · Azura Labs · 2025–Present",
+    meta: "Fullstack Engineer · Azura Labs · From Nov 2025 to May 2026",
   },
   {
     title: "SatuSehat Hospital Integration",

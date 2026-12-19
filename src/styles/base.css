@@ -6,6 +6,7 @@
 /* Hallmark · reworded "katresna creations", "histora", "wecom", "authentia", "contact" to sentence case under the mono display · the new section heads carry the labels directly */
 /* Hallmark · dropped about-title, credentials-title, experience-title, stack-title · the new section head elements carry the labels directly */
 /* Hallmark · finish-review: fix · 4 findings · 4 resolved (phone index overlap, byline dots, one surface-rung change, the closing mailto action restored) · generic heads left as the owner's words */
+/* Hallmark · follow-up: buttons given a pressed-plate edge; mobile menu toggle is an icon that opens a fullscreen takeover; two project dates corrected per owner */
 @font-face {
   font-family: "OpenTUI Mono";
   src: url("/fonts/openmono-regular-latin.woff2") format("woff2");
