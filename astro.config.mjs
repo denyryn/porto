@@ -2,15 +2,23 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
+import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
-  // SSR by default (Vercel serverless); the two existing pages opt back into
+  // SSR by default (Vercel serverless); the existing pages opt back into
   // prerendering so the portfolio stays static. Any new route is server-rendered
   // unless it also exports `prerender = true`.
   output: 'server',
+
+  markdown: {
+    shikiConfig: { theme: 'css-variables' },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
+
   adapter: vercel(),
+  integrations: [mdx()],
 });

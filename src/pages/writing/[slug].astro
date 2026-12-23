@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { site } from "../../constants/site";
+import { getPublishedWritings, type WritingEntry } from "../../lib/writings";
+import { getReadingMinutes } from "../../lib/reading-time";
+import { render } from "astro:content";
+
+/* Static by design: the SSR default is for future dynamic routes. */
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const posts = await getPublishedWritings();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: WritingEntry;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const readingMinutes = getReadingMinutes(post.body);
+const updated = post.data.updated;
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${site.name}`}
+  description={post.data.description}
+  ogTitle={post.data.title}
+  ogDescription={post.data.description}
+  ogType="article"
+  publishedTime={post.data.date}
+  modifiedTime={updated}
+>
+  <Header base="/" />
+  <main id="main" class="article-page">
+    <div class="container">
+      <article class="article">
+        <header class="article__head">
+          <h1 class="article__title">{post.data.title}</h1>
+          <p class="article__dek">{post.data.description}</p>
+          <div class="article__meta">
+            <span>{site.name}</span>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span>{readingMinutes} min read</span>
+            {updated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+          </div>
+        </header>
+        <div class="prose">
+          <Content />
+        </div>
+        <footer class="article__foot">
+          <a href="/writing">Back to writing</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

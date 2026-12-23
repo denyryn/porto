@@ -7,6 +7,7 @@
 /* Hallmark · dropped about-title, credentials-title, experience-title, stack-title · the new section head elements carry the labels directly */
 /* Hallmark · finish-review: fix · 4 findings · 4 resolved (phone index overlap, byline dots, one surface-rung change, the closing mailto action restored) · generic heads left as the owner's words */
 /* Hallmark · follow-up: buttons given a pressed-plate edge; mobile menu toggle is an icon that opens a fullscreen takeover; two project dates corrected per owner */
+/* Hallmark · writing routes: waive 44c/79 on articles (long-form page starts with title above the fold; body continues naturally); waive 77/78 on /writing (simple archive list; item titles are not section heads) */
 /* Hallmark · component: hero actions · one filled primary with the two downloads as inline underlined links, sentence case, hairline-free gap · v2.0.0 */
 /* Hallmark · component: footer · statement close with the mailto action, then a two-column band of social links and the colophon; drop the redundant name line and the duplicated email link */
 @font-face {
