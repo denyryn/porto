@@ -10,7 +10,7 @@
 - Frontmatter: `title`, `description`, `date`, optional `updated`, optional `draft`.
 - Drafts are excluded from the index, routes, and nav check.
 - `Writing` nav item appears only when at least one published post exists.
-- No homepage teaser. Index is a simple list: title, description, date.
+- Homepage showcase after Paper Trail shows the latest 3 published posts; it is hidden when the collection is empty.
 - Article header: title, description as subtitle, byline `Deny Rianto`, publish date, computed reading time, optional updated date.
 - Same non-sticky `Header` and `SiteFooter` as the rest of the site.
 - Reading column: max `68ch`, centred in the page container, left-aligned.
@@ -69,6 +69,14 @@
 - [x] Confirm `Writing` nav hides again after the fixture is removed.
 
 **Done when:** build exits 0, no temporary content remains, checks are clean, and the milestone list is complete.
+
+## Milestone 6 — Homepage article showcase
+
+- [x] Add `WritingSection` after `CredentialsSection` on the homepage.
+- [x] Show the latest 3 published posts newest first, with title, description, and date.
+- [x] Add an `All writing` link to `/writing`; hide the section when the collection is empty.
+- [x] Share the writing-list styles between the index page and homepage showcase.
+- [x] Verify fixture ordering, 3-post limit, draft exclusion, and empty-state hiding.
 
 ## Deferred
 

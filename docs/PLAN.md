@@ -52,7 +52,7 @@ Single scrolling page. Order mirrors the Miranda layout rhythm: strip â†’ grid â
 
 **Cut for laziness:** no case-study detail pages, no contact form, no dark mode, no i18n.
 A `mailto:` link beats a form for one person. Revisit only if a case-study page is explicitly requested.
-Writing pages live at `/writing`; see `docs/WRITING-MILESTONES.md`.
+Writing pages live at `/writing` with a latest-3 showcase after Paper Trail; see `docs/WRITING-MILESTONES.md`.
 
 ---
 

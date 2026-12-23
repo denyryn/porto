@@ -353,3 +353,45 @@ html { scrollbar-gutter: stable; }
   .article-page { padding-block: var(--space-lg); }
   .article { max-width: none; }
 }
+
+/* Shared writing rows for the index and the homepage showcase. */
+.writing-list {
+  list-style: none;
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule);
+}
+.writing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.writing-row h2, .writing-row h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.writing-row h2 a, .writing-row h3 a { color: var(--color-ink); text-decoration: none; }
+.writing-row h2 a:hover, .writing-row h3 a:hover { color: var(--color-accent); }
+.writing-row h2 a:focus-visible, .writing-row h3 a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.writing-row p {
+  margin-top: var(--space-xs);
+  max-width: 65ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+.writing-row time {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 60rem) {
+  .writing-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+}
