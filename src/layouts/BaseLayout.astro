@@ -6,11 +6,21 @@ import { hero, site } from "../constants/site";
 interface Props {
   title?: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: "profile" | "article" | "website";
+  publishedTime?: Date;
+  modifiedTime?: Date;
 }
 
 const {
   title = site.title,
   description = site.description,
+  ogTitle = site.ogTitle,
+  ogDescription = site.ogDescription,
+  ogType = "profile",
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.origin).href;
@@ -47,19 +57,21 @@ const personSchema = {
     <meta name="author" content={site.name} />
     <meta name="google-site-verification" content="A8ljJQJ7WPG7Svn_kpBk-fGavX1YOpiTqAXKncGnKMc" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={site.ogTitle} />
-    <meta property="og:description" content={site.ogDescription} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={hero.portrait.alt} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.ogTitle} />
-    <meta name="twitter:description" content={site.ogDescription} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={hero.portrait.alt} />
 

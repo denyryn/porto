@@ -1,5 +1,19 @@
 ---
 import { navItems, site } from "../constants/site";
+import { getPublishedWritings } from "../lib/writings";
+
+interface Props {
+  base?: string;
+}
+
+const { base = "" } = Astro.props;
+const hasWriting = (await getPublishedWritings()).length > 0;
+const items = navItems
+  .filter((item) => item.href !== "/writing" || hasWriting)
+  .map((item) => ({
+    ...item,
+    href: item.href.startsWith("#") ? `${base}${item.href}` : item.href,
+  }));
 ---
 
 <header class="site-nav">
@@ -8,7 +22,7 @@ import { navItems, site } from "../constants/site";
     <nav aria-label="Sections">
       <ul class="nav-links">
         {
-          navItems.map((item) => (
+          items.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
           ))
         }
@@ -33,7 +47,7 @@ import { navItems, site } from "../constants/site";
     <p class="mobile-nav__label">Sections</p>
     <ul>
       {
-        navItems.map((item) => (
+        items.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))
       }

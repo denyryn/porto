@@ -46,6 +46,7 @@
      Both families are declared in base.css with @font-face. */
   --font-display: "OpenTUI Mono", ui-monospace, SFMono-Regular, monospace;
   --font-body: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-reading: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
   --font-outlier: "OpenTUI Mono", ui-monospace, monospace;
 
   --radius-card: 8px;
@@ -85,6 +86,19 @@
   --z-tooltip: 600;
   --rule-hair: 1px;
   --display-weight: 400;
+
+  /* Shiki code blocks mapped onto the Console palette. */
+  --astro-code-foreground: var(--color-ink);
+  --astro-code-background: var(--color-paper-3);
+  --astro-code-token-constant: var(--color-ok);
+  --astro-code-token-string: var(--color-accent);
+  --astro-code-token-comment: var(--color-muted);
+  --astro-code-token-keyword: var(--color-cool);
+  --astro-code-token-parameter: var(--color-ink-2);
+  --astro-code-token-function: var(--color-ink);
+  --astro-code-token-string-expression: var(--color-accent);
+  --astro-code-token-punctuation: var(--color-ink-2);
+  --astro-code-token-link: var(--color-accent);
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
