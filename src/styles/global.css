@@ -538,7 +538,7 @@ html { scrollbar-gutter: stable; }
   color: var(--color-muted);
   text-align: center;
 }
-.prose .pipeline-diagram { margin: 0; }
+.prose .pipeline-diagram { margin-block: var(--space-xl); }
 .prose .pipeline-diagram__track {
   list-style: none;
   margin: 0;
