@@ -496,9 +496,9 @@ html { scrollbar-gutter: stable; }
 .code-block__actions { display: flex; align-items: center; gap: var(--space-2xs); }
 .code-block .btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
 .code-block .btn--icon { width: 44px; padding-inline: 0; }
-.copy button .icon-check { display: none; }
-.copy button[data-copied] .icon-copy { display: none; }
-.copy button[data-copied] .icon-check { display: inline-flex; }
+:is(.copy button, .share-option) .icon-check { display: none; }
+:is(.copy button, .share-option)[data-copied] .icon-copy { display: none; }
+:is(.copy button, .share-option)[data-copied] .icon-check { display: inline-flex; }
 .code-block__btn[aria-pressed="true"] {
   background: var(--color-paper-3);
   color: var(--color-ink);
@@ -526,6 +526,82 @@ html { scrollbar-gutter: stable; }
 .copy button[data-failed] + .copy__tip { opacity: 1; }
 .code-block[data-wrap="on"] pre code { white-space: pre-wrap; overflow-wrap: break-word; }
 .code-block[data-wrap="off"] pre code { white-space: pre; overflow-wrap: normal; }
+/* Share dialog: one panel with a grid of quiet options. */
+.share-dialog {
+  width: min(26rem, calc(100% - var(--space-lg)));
+  max-height: calc(100dvh - var(--space-2xl));
+  margin: auto;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow: auto;
+}
+.share-dialog:modal { overscroll-behavior: contain; }
+.share-dialog::backdrop {
+  background: color-mix(in oklab, var(--color-paper-3) 78%, transparent);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.share-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.share-dialog__title {
+  max-width: none;
+  font-family: var(--font-body);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.share-dialog__close { flex: none; width: 44px; min-height: 44px; padding-inline: 0; }
+.share-grid {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.share-grid li { margin: 0; padding: 0; }
+.share-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.share-option:hover { background: var(--color-paper); border-color: var(--color-accent); }
+.share-option:active { transform: translateY(1px); }
+.share-option:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.share-option svg { width: 18px; height: 18px; flex: none; }
+.share-dialog__status {
+  margin: var(--space-sm) 0 0;
+  min-height: 1.4em;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+@media (max-width: 30rem) {
+  .share-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-option { transition: background-color var(--dur-micro) linear, border-color var(--dur-micro) linear, color var(--dur-micro) linear; }
+}
 .prose img {
   max-width: 100%;
   height: auto;
@@ -597,7 +673,7 @@ html { scrollbar-gutter: stable; }
   .article-page { padding-block: var(--space-lg); }
   .article-layout { display: block; }
   .article { max-width: none; }
-  .toc--rail, .toc-inline, .heading-anchor, .copy, .code-block__actions { display: none !important; }
+  .toc--rail, .toc-inline, .heading-anchor, .copy, .code-block__actions, .article__foot > button, .share-dialog { display: none !important; }
 }
 
 /* Shared writing rows for the index and the homepage showcase. */

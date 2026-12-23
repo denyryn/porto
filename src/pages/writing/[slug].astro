@@ -31,6 +31,16 @@ const readingMinutes = getReadingMinutes(post.body);
 const updated = post.data.updated;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const canonical = new URL(Astro.url.pathname, site.origin).href;
+const shareUrl = encodeURIComponent(canonical);
+const shareText = encodeURIComponent(post.data.title);
+const shareLinks = {
+  whatsapp: `https://wa.me/?text=${encodeURIComponent(`${post.data.title} ${canonical}`)}`,
+  x: `https://x.com/intent/post?text=${shareText}&url=${shareUrl}`,
+  telegram: `https://t.me/share/url?url=${shareUrl}&text=${shareText}`,
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
+  facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+  email: `mailto:?subject=${shareText}&body=${shareUrl}`,
+};
 ---
 
 <BaseLayout
@@ -101,20 +111,10 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
           </div>
           <footer class="article__foot">
             <a href="/writing">Back to writing</a>
-            <span class="copy">
-              <button
-                type="button"
-                class="btn btn--quiet"
-                command="--copy"
-                commandfor="article-url"
-                aria-label="Copy link to this article"
-              >
-                <Icon name="lucide:link-2" class="icon-copy" width={16} height={16} aria-hidden="true" is:inline />
-                <Icon name="lucide:check" class="icon-check" width={16} height={16} aria-hidden="true" is:inline />
-                <span>Copy link</span>
-              </button>
-              <span class="copy__tip" role="status"></span>
-            </span>
+            <button type="button" class="btn btn--quiet" command="show-modal" commandfor="share-dialog">
+              <Icon name="lucide:share-2" width={16} height={16} aria-hidden="true" is:inline />
+              <span>Share</span>
+            </button>
             <span id="article-url" class="visually-hidden">{canonical}</span>
             {
               (newer || older) && (
@@ -139,6 +139,72 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
       </div>
     </div>
   </main>
+  <dialog id="share-dialog" class="share-dialog" closedby="any" aria-labelledby="share-title">
+    <div class="share-dialog__head">
+      <h1 id="share-title" class="share-dialog__title">Share this article</h1>
+      <button
+        type="button"
+        class="btn btn--quiet share-dialog__close"
+        command="close"
+        commandfor="share-dialog"
+        aria-label="Close"
+      >
+        <Icon name="lucide:x" width={18} height={18} aria-hidden="true" is:inline />
+      </button>
+    </div>
+    <ul class="share-grid">
+      <li>
+        <a class="share-option" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" autofocus>
+          <Icon name="simple-icons:whatsapp" width={18} height={18} aria-hidden="true" is:inline />
+          <span>WhatsApp</span>
+        </a>
+      </li>
+      <li>
+        <a class="share-option" href={shareLinks.x} target="_blank" rel="noopener noreferrer">
+          <Icon name="simple-icons:x" width={18} height={18} aria-hidden="true" is:inline />
+          <span>X</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="share-option" data-share-instagram>
+          <Icon name="simple-icons:instagram" width={18} height={18} aria-hidden="true" is:inline />
+          <span>Instagram</span>
+        </button>
+      </li>
+      <li>
+        <a class="share-option" href={shareLinks.telegram} target="_blank" rel="noopener noreferrer">
+          <Icon name="simple-icons:telegram" width={18} height={18} aria-hidden="true" is:inline />
+          <span>Telegram</span>
+        </a>
+      </li>
+      <li>
+        <a class="share-option" href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer">
+          <Icon name="simple-icons:linkedin" width={18} height={18} aria-hidden="true" is:inline />
+          <span>LinkedIn</span>
+        </a>
+      </li>
+      <li>
+        <a class="share-option" href={shareLinks.facebook} target="_blank" rel="noopener noreferrer">
+          <Icon name="simple-icons:facebook" width={18} height={18} aria-hidden="true" is:inline />
+          <span>Facebook</span>
+        </a>
+      </li>
+      <li>
+        <a class="share-option" href={shareLinks.email}>
+          <Icon name="lucide:mail" width={18} height={18} aria-hidden="true" is:inline />
+          <span>Email</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="share-option" command="--copy" commandfor="article-url">
+          <Icon name="lucide:link-2" class="icon-copy" width={18} height={18} aria-hidden="true" is:inline />
+          <Icon name="lucide:check" class="icon-check" width={18} height={18} aria-hidden="true" is:inline />
+          <span>Copy link</span>
+        </button>
+      </li>
+    </ul>
+    <p class="share-dialog__status" role="status" aria-live="polite"></p>
+  </dialog>
   <SiteFooter />
   <template id="icon-copy"><Icon name="lucide:clipboard" class="icon-copy" width={18} height={18} aria-hidden="true" is:inline /></template>
   <template id="icon-check"><Icon name="lucide:check" class="icon-check" width={18} height={18} aria-hidden="true" is:inline /></template>
@@ -149,26 +215,30 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
   const copyTimers = new WeakMap<HTMLElement, number>();
   let lastMessage = "";
 
-  function report(button: HTMLElement, ok: boolean) {
-    const tip = button.nextElementSibling;
-    if (!(tip instanceof HTMLElement)) return;
+  function report(button: HTMLElement, ok: boolean, successMessage = "Copied") {
+    const next = button.nextElementSibling;
+    const tip = next instanceof HTMLElement && next.classList.contains("copy__tip") ? next : null;
+    const status = button.closest("dialog")?.querySelector<HTMLElement>(".share-dialog__status") ?? null;
     const pending = copyTimers.get(button);
     if (pending) window.clearTimeout(pending);
     button.removeAttribute("data-copied");
     button.removeAttribute("data-failed");
-    let message = ok ? "Copied" : "Copy failed";
+    let message = ok ? successMessage : "Copy failed";
     if (message === lastMessage) message += "\u00a0";
     lastMessage = message;
     button.setAttribute(ok ? "data-copied" : "data-failed", "");
-    tip.textContent = "";
+    if (tip) tip.textContent = "";
+    if (status) status.textContent = "";
     void button.offsetWidth;
-    tip.textContent = message;
+    if (tip) tip.textContent = message;
+    if (status) status.textContent = message;
     copyTimers.set(
       button,
       window.setTimeout(() => {
         button.removeAttribute("data-copied");
         button.removeAttribute("data-failed");
-        tip.textContent = "";
+        if (tip) tip.textContent = "";
+        if (status) status.textContent = "";
       }, 2000),
     );
   }
@@ -189,15 +259,15 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     }
   }
 
-  async function copyText(button: HTMLElement, text: string) {
+  async function copyText(button: HTMLElement, text: string, successMessage = "Copied") {
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      report(button, true);
+      report(button, true, successMessage);
     } catch {
       try {
         if (legacyCopy(text)) {
-          report(button, true);
+          report(button, true, successMessage);
           return;
         }
       } catch {
@@ -231,8 +301,16 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     document.addEventListener("click", (event) => {
       if (event.defaultPrevented) return;
       const target = event.target as Element | null;
-      const button = target?.closest<HTMLButtonElement>('button[command^="--copy"]');
-      if (button) copyFromButton(button);
+      const copyButton = target?.closest<HTMLButtonElement>('button[command^="--copy"]');
+      if (copyButton) {
+        copyFromButton(copyButton);
+        return;
+      }
+      const invoker = target?.closest<HTMLButtonElement>('button[command="show-modal"], button[command="close"]');
+      const dialog = invoker ? document.getElementById(invoker.getAttribute("commandfor") ?? "") : null;
+      if (!invoker || !(dialog instanceof HTMLDialogElement)) return;
+      if (invoker.getAttribute("command") === "show-modal") dialog.showModal();
+      else dialog.close();
     });
   }
 
@@ -391,7 +469,59 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     });
   }
 
+  function enhanceShareDialog() {
+    const dialog = document.getElementById("share-dialog");
+    if (!(dialog instanceof HTMLDialogElement)) return;
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (event: PointerEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (event) => {
+        pressedOutside = outside(event);
+      });
+      dialog.addEventListener("pointerup", (event) => {
+        if (pressedOutside && outside(event)) dialog.close();
+      });
+    }
+
+    const clearStatus = () => {
+      const status = dialog.querySelector<HTMLElement>(".share-dialog__status");
+      if (status) status.textContent = "";
+    };
+    const shareTrigger = document.querySelector<HTMLButtonElement>(
+      'button[command="show-modal"][commandfor="share-dialog"]',
+    );
+    shareTrigger?.addEventListener("click", clearStatus);
+
+    dialog.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+      if (target?.closest(".share-dialog__close")) clearStatus();
+      if (target?.closest("a.share-option")) {
+        clearStatus();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("close", clearStatus);
+
+    const instagram = dialog.querySelector<HTMLButtonElement>("[data-share-instagram]");
+    instagram?.addEventListener("click", () => {
+      const target = document.getElementById("article-url");
+      const url = target?.textContent?.trim() ?? "";
+      window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+      void copyText(instagram, url, "Link copied. Paste it into Instagram.");
+    });
+  }
+
   enhanceCodeBlocks();
   enhanceHeadings();
   enhanceToc();
+  enhanceShareDialog();
 </script>
