@@ -42,7 +42,7 @@ Single scrolling page. Order mirrors the Miranda layout rhythm: strip → grid �
 |---|---|---|---|
 | 1 | Header bar | Editorial Header Bar | Location, name, menu |
 | 2 | Opening strip | Three-Column Section Header | portrait / `BUILT, SHIPPED.` — sets the broadsheet tone, carries the page's `h1` |
-| 3 | Work grid | Project Grid Card ×9 | Six client and product builds, then three personal browser extensions |
+| 3 | Work grid | Project Grid Card ×8 | Five client and product builds, then three personal browser extensions |
 | 4 | Section banners | Display Banner Block | **SELECTED WORK** / **ABOUT** / **STACK** / **THE RECORD** / **PAPER TRAIL** — one per section; shrinks to a caption bar on scroll |
 | 5 | About | Label + drop-cap paragraph | Who he is, where, what he does |
 | 6 | Stack | Project Metadata Row pattern (no new chart component) | Languages, frameworks, infra, tiers |
@@ -71,12 +71,12 @@ A `mailto:` link beats a form for one person. Revisit only if a case-study page 
 - Mobile: portrait above the type, capped at 260px wide.
 
 ### 4.3 Work grid
-Nine cards, 3-column grid (3 + 3 + 3) at ≥1200px, 2-col from 768px, 1-col below.
+Eight cards, 3-column grid (3 + 3 + 2) at ≥1200px, 2-col from 768px, 1-col below.
 Card = visual + title (Editorial New 20px/300) + 2–3 line description + metadata row (role / org / year).
 Card order: public product first, then client work by technical weight, then the personal extension trio.
 
-**Visuals — currently off.** All nine cards render with no image (owner request, Oct 2026): a hairline rule
-plus a small uppercase stack kicker (`NEXT`, `GO`, `INERTIA`, `JAVA`, `LARAVEL`, `EXPO`, then `MV3` on all three tools) occupies the top of
+**Visuals — currently off.** All eight cards render with no image (owner request, Oct 2026): a hairline rule
+plus a small uppercase stack kicker (`NEXT`, `GO`, `INERTIA`, `JAVA`, `LARAVEL`, then `MV3` on all three tools) occupies the top of
 the card. An empty box reads as a missing asset; the kicker reads as a decision. The screenshot assets are
 still on disk, unreferenced by `src/constants/projects.ts`.
 
@@ -90,14 +90,13 @@ solid parchment. See `COPYWRITING.md §3` for the control labels.
 | # | Title | Link | Why it's here |
 |---|---|---|---|---|
 | 1 | Katresna Creations | katresna.web.id | Only live public product; proves end-to-end + SEO + CI/CD |
-| 2 | National Games Competition Platform | — | Go + Nuxt + PostgreSQL + Docker, national competition platform, delivered ahead of schedule |
+| 2 | Games Competition Platform | — | Go + Nuxt + PostgreSQL + Docker, national competition platform, delivered ahead of schedule |
 | 3 | National Competition System | — | Laravel + Inertia + React + NestJS + Next.js + Jenkins, 90% in week one, legacy rework improved performance 85% |
-| 4 | Enterprise Task Distribution & Document Processing Platform | — | Trademark application documents, 35% development phase, 100% bugfix ownership, Java stack |
+| 4 | Trademark Registration System | — | Trademark registration documents, 35% development phase, 100% bugfix ownership, Java stack |
 | 5 | SatuSehat Hospital Integration | — | National health-platform integration, Laravel |
-| 6 | Cross-Platform Mobile App | — | React Native + Expo; shows range beyond web |
-| 7 | Histora | github.com/denyryn/histora | Personal tool; TypeScript, browser APIs, strict rule matching, privacy claim with nothing to hide |
-| 8 | Wecom | github.com/denyryn/wecom | Personal tool; solves a problem his own agent workflow has — element locators for AI agents |
-| 9 | Authentia | github.com/denyryn/authentia | Personal tool; TOTP, AES-GCM vault, PBKDF2, QR capture — security-shaped work beyond web CRUD |
+| 6 | Histora | github.com/denyryn/histora | Personal tool; TypeScript, browser APIs, strict rule matching, privacy claim with nothing to hide |
+| 7 | Wecom | github.com/denyryn/wecom | Personal tool; solves a problem his own agent workflow has — element locators for AI agents |
+| 8 | Authentia | github.com/denyryn/authentia | Personal tool; TOTP, AES-GCM vault, PBKDF2, QR capture — security-shaped work beyond web CRUD |
 
 **No badges.** LIVE/CLIENT chips were removed at the owner's request (Oct 2026).
 DESIGN.md still specifies a badge slot; ignore it — the metadata row carries the truth.

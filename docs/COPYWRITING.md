@@ -71,8 +71,8 @@ No "Home" item — the wordmark is the home link.
 
 ## 3. Work section
 
-Nine cards. Visuals are off: every card renders a hairline rule and a stack kicker (`NEXT`, `GO`, `INERTIA`,
-`JAVA`, `LARAVEL`, `EXPO`, then `MV3` on the three tools). A card with more than one picture cycles them inside its plate.
+Eight cards. Visuals are off: every card renders a hairline rule and a stack kicker (`NEXT`, `GO`, `INERTIA`,
+`JAVA`, `LARAVEL`, then `MV3` on the three tools). A card with more than one picture cycles them inside its plate.
 
 ### Card 1 — Katresna Creations
 - **Title:** `Katresna Creations`
@@ -81,52 +81,46 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 - **Link label:** `katresna.web.id`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
-### Card 2 — National Games Competition Platform
-- **Title:** `National Games Competition Platform`
+### Card 2 — Games Competition Platform
+- **Title:** `Games Competition Platform`
 - **Description:** Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a national competition platform. Delivered ahead of schedule as DevOps and Fullstack Engineer, owning the stack end to end.
 - **Metadata:** `Fullstack & DevOps · Azura Labs · Sept 2025 – Dec 2026`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
 ### Card 3 — National Competition System
 - **Title:** `National Competition System`
-- **Description:** Sole developer of a national competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations.
+- **Description:** Sole developer of a nationwide competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations.
 - **Metadata:** `Hybrid Fullstack Engineer & IT Lead · ID Career · Aug 2026 – Dec 2026`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
-### Card 4 — Enterprise Task Distribution & Document Processing Platform
-- **Title:** `Enterprise Task Distribution & Document Processing Platform`
-- **Description:** Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.
-- **NDA:** client is a directorate under a government ministry; the domain (trademark application processing) may be described, the client's name may not. The description must not repeat the title.
+### Card 4 — Trademark Registration System
+- **Title:** `Trademark Registration System`
+- **Description:** Trademark registration documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.
+- **NDA:** client is a directorate under a government ministry; the domain (trademark registration processing) may be described, the client's name may not. The description must not repeat the title.
 - **Metadata:** `Fullstack Engineer · Azura Labs · Sept 2025 – Dec 2026`
 - **Visual:** none (NDA) — stack kicker only
 
 ### Card 5 — SatuSehat Hospital Integration
 - **Title:** `SatuSehat Hospital Integration`
 - **Description:** A hospital feature wired into Indonesia’s national health platform. Laravel, jQuery, Bootstrap. The integration was the work; the screen was the easy part.
-- **Metadata:** `Fullstack Engineer · Azura Labs · 2025 – Dec 2026`
+- **Metadata:** `Fullstack Engineer · Azura Labs · Dec 2025 – Feb 2026`
 - **Visual:** none (NDA) — stack kicker only
 
-### Card 6 — Mobile App
-- **Title:** `Cross-Platform Mobile App`
-- **Description:** A cross-platform mobile app in React Native and Expo, delivered in sprint cycles within a remote Agile team. Held the API contract and data flow with backend engineers.
-- **Metadata:** `Remote Mobile Developer · PT. Muri Digital Grup Internasional · Apr 2025 – Jun 2025`
-- **Visual:** none (NDA) — stack kicker only
-
-### Card 7 — Histora (portfolio-only, not sourced from jobhunt `full-content.md`)
+### Card 6 — Histora (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Histora`
 - **Description:** A browser extension that removes chosen pages from history as they load. Rules match domain, subdomain, keyword, and path exactly, with an audit log and a scheduled re-check. All of it runs on the device, with no network requests.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/histora`
 - **Visual:** none — stack kicker `MV3`
 
-### Card 8 — Wecom (portfolio-only, not sourced from jobhunt `full-content.md`)
+### Card 7 — Wecom (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Wecom`
 - **Description:** Point at any element on a page, leave a comment, and export a locator a coding agent can act on: selector, tag, text, geometry, URL. Reads the DOM instead of a screenshot; nothing leaves the browser.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/wecom`
 - **Visual:** none — stack kicker `MV3`
 
-### Card 9 — Authentia (portfolio-only, not sourced from jobhunt `full-content.md`)
+### Card 8 — Authentia (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Authentia`
 - **Description:** A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page, no camera. Chromium MV3 and Firefox MV2.
 - **Metadata:** `Browser extension · Personal · 2026`

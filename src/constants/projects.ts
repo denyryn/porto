@@ -11,7 +11,7 @@ export const projects: Project[] = [
     hrefLabel: "katresna.web.id",
   },
   {
-    title: "National Games Competition Platform",
+    title: "Games Competition Platform",
     plate: "GO",
     description:
       "Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a national competition platform. Delivered ahead of schedule as DevOps and Fullstack Engineer, owning the stack end to end.",
@@ -21,14 +21,14 @@ export const projects: Project[] = [
     title: "National Competition System",
     plate: "INERTIA",
     description:
-      "Sole developer of a national competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations.",
+      "Sole developer of a nationwide competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations.",
     meta: "Hybrid Fullstack Engineer & IT Lead · ID Career · Aug 2026 - Dec 2026",
   },
   {
-    title: "Enterprise Task Distribution & Document Processing Platform",
+    title: "Trademark Registration System",
     plate: "JAVA",
     description:
-      "Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.",
+      "Trademark registration documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.",
     meta: "Fullstack Engineer · Azura Labs · Sept 2025 - Dec 2026",
   },
   {
@@ -36,14 +36,7 @@ export const projects: Project[] = [
     plate: "LARAVEL",
     description:
       "A hospital feature wired into Indonesia’s national health platform. Laravel, jQuery, Bootstrap. The integration was the work; the screen was the easy part.",
-    meta: "Fullstack Engineer · Azura Labs · 2025 - Dec 2026",
-  },
-  {
-    title: "Cross-Platform Mobile App",
-    plate: "EXPO",
-    description:
-      "A cross-platform mobile app in React Native and Expo, delivered in sprint cycles within a remote Agile team. Held the API contract and data flow with backend engineers.",
-    meta: "Remote Mobile Developer · PT. Muri Digital Grup Internasional · Apr 2025 - Jun 2025",
+    meta: "Fullstack Engineer · Azura Labs · Dec 2025 - Feb 2026",
   },
   {
     title: "Histora",
