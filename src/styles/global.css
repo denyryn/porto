@@ -496,9 +496,9 @@ html { scrollbar-gutter: stable; }
 .code-block__actions { display: flex; align-items: center; gap: var(--space-2xs); }
 .code-block .btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
 .code-block .btn--icon { width: 44px; padding-inline: 0; }
-.code-block__btn .icon-check { display: none; }
-.code-block__btn[data-copied] .icon-check { display: inline-flex; }
-.code-block__btn[data-copied] .icon-copy { display: none; }
+.copy button .icon-check { display: none; }
+.copy button[data-copied] .icon-copy { display: none; }
+.copy button[data-copied] .icon-check { display: inline-flex; }
 .code-block__btn[aria-pressed="true"] {
   background: var(--color-paper-3);
   color: var(--color-ink);

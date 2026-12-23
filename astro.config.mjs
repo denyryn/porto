@@ -21,5 +21,5 @@ export default defineConfig({
   },
 
   adapter: vercel(),
-  integrations: [mdx(), icon({ include: { lucide: ['clipboard', 'check', 'wrap-text'] } })],
+  integrations: [mdx(), icon({ include: { lucide: ['clipboard', 'check', 'wrap-text', 'link-2'] } })],
 });

@@ -109,7 +109,9 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
                 commandfor="article-url"
                 aria-label="Copy link to this article"
               >
-                Copy link
+                <Icon name="lucide:link-2" class="icon-copy" width={16} height={16} aria-hidden="true" is:inline />
+                <Icon name="lucide:check" class="icon-check" width={16} height={16} aria-hidden="true" is:inline />
+                <span>Copy link</span>
               </button>
               <span class="copy__tip" role="status"></span>
             </span>
