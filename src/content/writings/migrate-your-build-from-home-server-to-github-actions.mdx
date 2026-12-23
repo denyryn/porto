@@ -55,6 +55,28 @@ The pipeline has two stages:
 1. A push to `main` triggers GitHub Actions, which checks out the code, builds a Docker image, pushes it to GitHub Container Registry (GHCR), and calls a Dokploy deployment webhook.
 2. The home server, through Dokploy, pulls `ghcr.io/<you>/<app>:latest` and recreates the container.
 
+<figure class="pipeline-diagram" aria-label="Diagram of the build and deploy pipeline">
+  <ol class="pipeline-diagram__track">
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Push to main</span>
+      <span class="pipeline-diagram__detail">A commit starts the workflow.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">GitHub Actions</span>
+      <span class="pipeline-diagram__detail">Builds the image, pushes it to GHCR, calls the Dokploy webhook.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">GHCR</span>
+      <span class="pipeline-diagram__detail">Stores the tagged image layers.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Home server</span>
+      <span class="pipeline-diagram__detail">Dokploy pulls the new image and recreates the container.</span>
+    </li>
+  </ol>
+  <figcaption>The pipeline: push to main, build on a GitHub runner, pull on the home server.</figcaption>
+</figure>
+
 ## A minimal GitHub Actions workflow (Docker to GHCR)
 
 This workflow is a practical baseline:

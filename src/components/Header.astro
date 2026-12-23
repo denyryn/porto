@@ -8,6 +8,9 @@ interface Props {
 
 const { base = "" } = Astro.props;
 const hasWriting = (await getPublishedWritings()).length > 0;
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/writing" && (pathname === "/writing" || pathname.startsWith("/writing/"));
 const items = navItems
   .filter((item) => item.href !== "/writing" || hasWriting)
   .map((item) => ({
@@ -23,7 +26,7 @@ const items = navItems
       <ul class="nav-links">
         {
           items.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
           ))
         }
       </ul>
@@ -48,7 +51,7 @@ const items = navItems
     <ul>
       {
         items.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
         ))
       }
     </ul>
@@ -83,6 +86,12 @@ const items = navItems
     text-decoration: none;
   }
   .mobile-nav a:hover { color: var(--color-accent); }
+  .mobile-nav a[aria-current="page"] {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+  }
   .mobile-nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
   :global(html.menu-open) { overflow: hidden; }
 </style>
