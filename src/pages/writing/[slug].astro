@@ -6,6 +6,7 @@ import { site } from "../../constants/site";
 import { formatWritingDate, getPublishedWritings, type WritingEntry } from "../../lib/writings";
 import { getReadingMinutes } from "../../lib/reading-time";
 import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
 
 /* Static by design: the SSR default is for future dynamic routes. */
 export const prerender = true;
@@ -137,6 +138,9 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     </div>
   </main>
   <SiteFooter />
+  <template id="icon-copy"><Icon name="lucide:clipboard" class="icon-copy" width={18} height={18} aria-hidden="true" is:inline /></template>
+  <template id="icon-check"><Icon name="lucide:check" class="icon-check" width={18} height={18} aria-hidden="true" is:inline /></template>
+  <template id="icon-wrap"><Icon name="lucide:wrap-text" width={18} height={18} aria-hidden="true" is:inline /></template>
 </BaseLayout>
 
 <script>
@@ -230,6 +234,13 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     });
   }
 
+  const iconFrom = (id: string) => {
+    const template = document.getElementById(id);
+    return template instanceof HTMLTemplateElement
+      ? (template.content.firstElementChild?.cloneNode(true) as SVGElement | null)
+      : null;
+  };
+
   function enhanceCodeBlocks() {
     const narrow = window.matchMedia("(max-width: 60rem)");
     document.querySelectorAll<HTMLPreElement>(".prose pre").forEach((pre, index) => {
@@ -250,8 +261,11 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
 
       const wrapButton = document.createElement("button");
       wrapButton.type = "button";
-      wrapButton.className = "btn btn--quiet code-block__btn";
-      wrapButton.textContent = "Wrap";
+      wrapButton.className = "btn btn--quiet code-block__btn btn--icon";
+      wrapButton.setAttribute("aria-label", "Wrap long lines");
+      wrapButton.title = "Wrap long lines";
+      const wrapIcon = iconFrom("icon-wrap");
+      if (wrapIcon) wrapButton.append(wrapIcon);
       const isWrapped = () => {
         const attr = block.getAttribute("data-wrap");
         return attr ? attr === "on" : narrow.matches;
@@ -270,11 +284,15 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
       copy.className = "copy";
       const copyButton = document.createElement("button");
       copyButton.type = "button";
-      copyButton.className = "btn btn--quiet code-block__btn";
+      copyButton.className = "btn btn--quiet code-block__btn btn--icon";
       copyButton.setAttribute("command", "--copy");
       copyButton.setAttribute("commandfor", code.id);
       copyButton.setAttribute("aria-label", `Copy ${lang} code`);
-      copyButton.textContent = "Copy";
+      copyButton.title = "Copy code";
+      const copyIcon = iconFrom("icon-copy");
+      const checkIcon = iconFrom("icon-check");
+      if (copyIcon) copyButton.append(copyIcon);
+      if (checkIcon) copyButton.append(checkIcon);
       const tip = document.createElement("span");
       tip.className = "copy__tip";
       tip.setAttribute("role", "status");
