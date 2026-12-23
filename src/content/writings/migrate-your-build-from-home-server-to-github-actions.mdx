@@ -1,0 +1,153 @@
+---
+title: "Migrate your build from home server to GitHub Actions"
+description: "My home server was great until Docker image builds started cooking it: slow HDD I/O, flaky home Wi-Fi, and one scary kernel panic triggered by heat. I moved the build pipeline to GitHub Actions so the heavy work happens in the cloud while my server only pulls and runs the final image."
+date: 2026-03-05
+draft: false
+---
+
+I used to build and deploy everything directly on my home server. That worked until the builds got heavier.
+
+## The problem: HDD, home Wi-Fi, and heat
+
+My setup was practical, but not built for build workloads:
+
+- **A small home server with HDD storage.** Fine for media and backups; slow under constant build churn.
+- **Home Wi-Fi between devices.** Fast on a good day, annoying on a bad one.
+- **Docker image builds happening on the server itself.**
+
+The failure mode was predictable in hindsight:
+
+1. **Docker builds are bursty and heavy.** Even a small app can spike CPU usage during dependency installs, minification, and compression, and spike disk I/O while writing layers, caches, and unpacked tarballs.
+2. **HDDs punish lots of small random reads and writes.** Installing dependencies and creating layers does exactly that.
+3. **Heat builds up during long builds.** My server doesn’t have datacenter airflow. After a few build and rebuild loops, temperatures climbed.
+4. **Once, the server kernel panicked in the middle of an image build.** The leading suspect was high temperature under sustained load. The timing lined up with the hottest part of the build.
+
+Even when it didn’t crash, building locally meant:
+
+- A build could make the server feel sluggish for everything else.
+- If Wi-Fi hiccuped, a simple deploy turned into a manual retry.
+- Build instability was also service instability. In the worst case, the box went down.
+
+## The goal
+
+I wanted three things:
+
+- My home server to run the app while CI did the compiling.
+- Builds that are repeatable and isolated from my network conditions.
+- Image builds that no longer double as heat stress tests.
+
+## The solution: move builds to GitHub Actions
+
+The setup is simple:
+
+> Let GitHub Actions do the expensive build, push the resulting image to a registry, and have the home server pull and run only the final image.
+
+Moving the build off the server fixes each failure mode:
+
+- **Thermals:** the server no longer hits prolonged CPU spikes during builds, which takes the kernel panic scenario out of the build path.
+- **Disk I/O:** the server stops writing build layers and caches to an HDD.
+- **Wi-Fi flakiness:** deployment becomes a `docker pull` and restart, with far less to go wrong than a full build and dependency download.
+
+## What the pipeline looks like
+
+The pipeline has two stages:
+
+1. A push to `main` triggers GitHub Actions, which checks out the code, builds a Docker image, pushes it to GitHub Container Registry (GHCR), and calls a Dokploy deployment webhook.
+2. The home server, through Dokploy, pulls `ghcr.io/<you>/<app>:latest` and recreates the container.
+
+## A minimal GitHub Actions workflow (Docker to GHCR)
+
+This workflow is a practical baseline:
+
+```yaml
+name: Build and publish image
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Trigger Dokploy deployment
+        run: |
+          curl -fsSL -X POST "${{ secrets.DOKPLOY_DEPLOY_WEBHOOK_URL }}"
+```
+
+### Why this fixes the kernel panic problem
+
+When the build runs on GitHub-hosted runners:
+
+- CPU-heavy steps like dependency installs, builds, and compression run on GitHub’s machines.
+- If a runner runs hot or a build fails, my home services stay online.
+- My home server does one short, predictable job: download the image layers and run them.
+
+A slow or failed build now fails in CI instead of on the machine that keeps my services up.
+
+## Deploying on the home server with Dokploy
+
+In my case, Dokploy runs on the home server, so deployment is a webhook call. After the workflow pushes the image to GHCR, it calls the Dokploy project webhook. Dokploy pulls `:latest` and restarts the service.
+
+The server only handles two steps:
+
+- Pull the new image.
+- Restart the container.
+
+### One-time setup
+
+1. In Dokploy, copy the project’s **deploy webhook URL**.
+2. In your GitHub repo, add an Actions secret named `DOKPLOY_DEPLOY_WEBHOOK_URL` with that URL.
+
+Keep the webhook URL in `secrets.*`. Webhook URLs usually contain a token, and a repository secret keeps it out of logs and commits.
+
+Without Dokploy, pull and restart the container manually with Compose:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+The server only pulls and restarts. Builds no longer compete with services for disk, CPU, or network.
+
+## Trade-offs
+
+Moving builds to GitHub Actions has trade-offs:
+
+- Builds depend on GitHub-hosted infrastructure.
+- You need a container registry. GHCR is convenient when the repo already lives on GitHub.
+- An offline server can’t pull updates, though it keeps running the current image.
+
+For me, the reliability was worth it. Building code no longer puts the home server at risk.
+
+## Closing
+
+If your home server runs on an HDD and home Wi-Fi, the build step can turn a stable setup into a fragile one. Moving builds to GitHub Actions leaves the server with one job: pulling and running the image.

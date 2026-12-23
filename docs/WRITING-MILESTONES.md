@@ -1,7 +1,7 @@
 # Writing Section — Milestones
 
 > Source decision: MDX-backed writing section, styled as a quiet Medium-like reading experience inside the existing dark Console system.
-> Status: implemented 2026-12-23. No post content ships with implementation; use one temporary fixture for validation, then remove it.
+> Status: implemented 2026-12-23. First real post added: `migrate-your-build-from-home-server-to-github-actions.mdx`.
 
 ## Locked decisions
 
