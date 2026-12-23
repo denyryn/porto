@@ -10,13 +10,13 @@ export const site = {
   wordmark: "Deny Rianto, Fullstack Engineer",
   title: "Deny Rianto, Fullstack Engineer & DevOps, Semarang",
   description:
-    "Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, healthcare, and competition systems end to end.",
+    "Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, fintech, healthcare, and competition systems.",
   ogTitle: "Deny Rianto, Fullstack Engineer",
   ogDescription:
-    "Two years of production web systems: Go, Laravel, Nuxt, PostgreSQL, Docker. Built end to end, deployed on self-hosted infrastructure.",
+    "Two years of production web and mobile systems: Go, Laravel, Nuxt, PostgreSQL, Docker. Built end to end, deployed on self-hosted infrastructure.",
   github: "https://github.com/denyryn",
   linkedin: "https://linkedin.com/in/denyrianto",
-  alumniOf: "Semarang State Polytechnic",
+  alumniOf: "Politeknik Negeri Semarang",
   knowsAbout: [
     "Go",
     "Laravel",
@@ -26,6 +26,14 @@ export const site = {
     "Java Spring Boot",
     "React",
     "TypeScript",
+    "Next.js",
+    "NestJS",
+    "Kubernetes",
+    "Jenkins",
+    "Strapi",
+    "MySQL",
+    "Redis",
+    "React Native",
   ],
 };
 
@@ -60,7 +68,7 @@ export const hero = {
 
 export const bio = {
   label: "ABOUT",
-  body: "Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.",
+  body: "Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a national competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform, and a Singapore-to-Indonesia remittance platform under NDA. Go, Laravel, Nuxt. He leads IT delivery, integrates third-party vendors, and owns what ships.",
   byline: "Deny Rianto · fullstack engineer · Semarang, ID",
 };
 

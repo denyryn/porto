@@ -12,9 +12,9 @@ Facts restricted to `docs/CV.md`. Structure from `docs/PLAN.md`. Design from `do
 Rules:
 1. Short declaratives. One idea per sentence. Full stop beats a comma splice.
 2. Verbs do the work: *built, shipped, integrated, deployed, owned, maintained*. Not *was responsible for*.
-3. Concrete nouns only — Go, PostgreSQL, Coolify, SatuSehat. No abstractions standing in for facts.
+3. Concrete nouns only — Go, PostgreSQL, Kubernetes, SatuSehat. No abstractions standing in for facts.
 4. No adjectives about himself. "Detail-oriented", "passionate", "innovative" never appear.
-5. Numbers only where the CV has them: 2 years, 90%, 35%, 3.88, 815.
+5. Numbers only where the CV has them: 2 years, 90%, 85%, 35%, 100%, 3.88, 815.
 6. Sentence case for running text; ALL CAPS only in Canopee display and micro-labels.
 7. No exclamation marks anywhere. The display banners state their section and stop; the closing band says `SAY HI` and stops.
 
@@ -30,7 +30,7 @@ Also banned, because they read as machine-written even when the sentence is true
     "adept at". Say what was built and who it was handed to.
 11. "end to end" more than three times on the page. It is a house phrase, not a tic.
 12. Em dashes in running copy — the colon-shaped tell of machine prose. Use a colon, a comma, or a full
-    stop. En dashes stay only inside date ranges (`Sept 2025 – Present`).
+    stop. En dashes stay only inside date ranges (`Sept 2025 – Dec 2026`).
 
 ---
 
@@ -76,57 +76,57 @@ Nine cards. Visuals are off: every card renders a hairline rule and a stack kick
 
 ### Card 1 — Katresna Creations
 - **Title:** `Katresna Creations`
-- **Description:** A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Ships through a self-hosted pipeline behind a Docker reverse proxy, the unglamorous infrastructure that keeps a small product online.
-- **Metadata:** `Product Engineer · Katresna · 2025–Present`
+- **Description:** A digital service platform: Strapi content, Next.js SSR for search visibility, PostgreSQL, S3-compatible media. Paying customers across Asia and the Americas, on a self-hosted Docker pipeline behind a reverse proxy.
+- **Metadata:** `Fullstack Developer · Katresna · Mar 2025 – Present`
 - **Link label:** `katresna.web.id`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
 ### Card 2 — National Games Competition Platform
 - **Title:** `National Games Competition Platform`
-- **Description:** Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a games-based national competition. Delivered ahead of schedule, with external vendor APIs integrated end to end.
-- **Metadata:** `Fullstack & DevOps · Azura Labs · 2025–Present`
+- **Description:** Go services, a Nuxt and Tailwind interface, PostgreSQL, and Docker deploys for a national competition platform. Delivered ahead of schedule as DevOps and Fullstack Engineer, owning the stack end to end.
+- **Metadata:** `Fullstack & DevOps · Azura Labs · Sept 2025 – Dec 2026`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
 ### Card 3 — National Competition System
 - **Title:** `National Competition System`
-- **Description:** Sole developer on an enterprise-grade national competition system served Indonesia-wide: Laravel, Inertia.js, and React. 90% complete in the first week, with vendor APIs integrated alongside. Frontend and backend work cut overall app speed by 90%.
-- **Metadata:** `Hybrid Fullstack Engineer & IT Lead · ID Career · Sept 2026 – Present`
+- **Description:** Sole developer of a national competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations.
+- **Metadata:** `Hybrid Fullstack Engineer & IT Lead · ID Career · Aug 2026 – Dec 2026`
 - **Visual:** none for now — stack kicker only (assets kept, unreferenced)
 
 ### Card 4 — Enterprise Task Distribution & Document Processing Platform
 - **Title:** `Enterprise Task Distribution & Document Processing Platform`
-- **Description:** Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Sole bugfix owner through the maintenance window, then 35% of feature delivery and three tasks taken over from other engineers.
+- **Description:** Trademark application documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.
 - **NDA:** client is a directorate under a government ministry; the domain (trademark application processing) may be described, the client's name may not. The description must not repeat the title.
-- **Metadata:** `Fullstack Engineer · Azura Labs · 2025–Present`
+- **Metadata:** `Fullstack Engineer · Azura Labs · Sept 2025 – Dec 2026`
 - **Visual:** none (NDA) — stack kicker only
 
 ### Card 5 — SatuSehat Hospital Integration
 - **Title:** `SatuSehat Hospital Integration`
 - **Description:** A hospital feature wired into Indonesia’s national health platform. Laravel, jQuery, Bootstrap. The integration was the work; the screen was the easy part.
-- **Metadata:** `Fullstack Engineer · Azura Labs · 2025–Present`
+- **Metadata:** `Fullstack Engineer · Azura Labs · 2025 – Dec 2026`
 - **Visual:** none (NDA) — stack kicker only
 
 ### Card 6 — Mobile App
 - **Title:** `Cross-Platform Mobile App`
 - **Description:** A cross-platform mobile app in React Native and Expo, delivered in sprint cycles within a remote Agile team. Held the API contract and data flow with backend engineers.
-- **Metadata:** `Mobile Developer Intern · PT. Muri Digital Grup Internasional · 2025`
+- **Metadata:** `Remote Mobile Developer · PT. Muri Digital Grup Internasional · Apr 2025 – Jun 2025`
 - **Visual:** none (NDA) — stack kicker only
 
-### Card 7 — Histora
+### Card 7 — Histora (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Histora`
 - **Description:** A browser extension that removes chosen pages from history as they load. Rules match domain, subdomain, keyword, and path exactly, with an audit log and a scheduled re-check. All of it runs on the device, with no network requests.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/histora`
 - **Visual:** none — stack kicker `MV3`
 
-### Card 8 — Wecom
+### Card 8 — Wecom (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Wecom`
 - **Description:** Point at any element on a page, leave a comment, and export a locator a coding agent can act on: selector, tag, text, geometry, URL. Reads the DOM instead of a screenshot; nothing leaves the browser.
 - **Metadata:** `Browser extension · Personal · 2026`
 - **Link label:** `github.com/denyryn/wecom`
 - **Visual:** none — stack kicker `MV3`
 
-### Card 9 — Authentia
+### Card 9 — Authentia (portfolio-only, not sourced from jobhunt `full-content.md`)
 - **Title:** `Authentia`
 - **Description:** A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page, no camera. Chromium MV3 and Firefox MV2.
 - **Metadata:** `Browser extension · Personal · 2026`
@@ -180,7 +180,7 @@ The banner words state their section and stop. No subtitle, no chip.
 
 **Body, one column capped at ~65ch (58 of 60 words — cut before adding):**
 
-> Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a games competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform. Go, Laravel, Nuxt. AI coding agents draft roughly 80% of the code. He directs, reviews, integrates, and owns what ships.
+> Deny Rianto builds systems end to end: schema and API through container and reverse proxy. Two years of production work: a national competition platform, a ministry trademark system, a hospital integration on Indonesia’s national health platform, and a Singapore-to-Indonesia remittance platform under NDA. Go, Laravel, Nuxt. He leads IT delivery, integrates third-party vendors, and owns what ships.
 
 **Byline beneath the body (Editorial New 17px, Charcoal):**
 
@@ -218,9 +218,9 @@ Decorative-feeling, functional in fact: it is the final call to action.
 
 | Row label | Copy |
 |---|---|
-| `CORE` | `Go · Nuxt.js · Docker · Tailwind CSS · Laravel · Opencode · CI/CD` |
+| `CORE` | `Go · Nuxt.js · Docker · Tailwind CSS · Laravel · Agent Harness · CI/CD` |
 | `WORKING` | `Java Spring Boot · React · jQuery · Bootstrap · Git · Linux server administration · PostgreSQL · MySQL` |
-| `FAMILIAR` | `TypeScript · Next.js · Express.js · Nest.js · Inertia.js · Redis · Dokploy · Coolify` |
+| `FAMILIAR` | `TypeScript · Next.js · Express.js · NestJS · Inertia · Strapi · Minio · Redis · Kubernetes · Jenkins · Nomad · Grafana` |
 
 Separator `·` throughout — never `/`, never commas inside a row (commas imply a sentence, dots imply a set).
 
@@ -233,30 +233,30 @@ Separator `·` throughout — never `/`, never commas inside a row (commas imply
 Small kicker beneath: `Roles, newest first.`
 
 ### Row 1
-- **Role:** `Hybrid Fullstack Engineer`
-- **Org:** `Azura Labs`
-- **Dates:** `Sept 2025 – Present`
-- **Line:** Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead; reviews others' code while shipping his own, takes over in-flight features.
-- **Stack:** `Go · Nuxt.js · Tailwind CSS · PostgreSQL · Docker · Java Spring Boot · jQuery · Bootstrap · Laravel`
-
-### Row 2
 - **Role:** `Hybrid Fullstack Engineer & IT Lead`
 - **Org:** `ID Career`
-- **Dates:** `Sept 2026 – Present`
-- **Line:** Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React. 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.
-- **Stack:** `Laravel · Inertia.js · React · REST API integration · Git`
+- **Dates:** `Aug 2026 – Dec 2026`
+- **Line:** Sole developer of a national competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations through launch.
+- **Stack:** `Laravel · Inertia · React · NestJS · Next.js · Jenkins · Git`
+
+### Row 2
+- **Role:** `Hybrid Fullstack Engineer`
+- **Org:** `Azura Labs`
+- **Dates:** `Sept 2025 – Dec 2026`
+- **Line:** Five responsibilities: a national competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel, production maintenance, and a Singapore-to-Indonesia remittance platform under NDA, with DevOps and incident response.
+- **Stack:** `Go · Nuxt.js · Tailwind CSS · PostgreSQL · Docker · Java Spring Boot · jQuery · Bootstrap · Laravel · Git · Next.js · MySQL · Redis · Nomad · Grafana`
 
 ### Row 3
-- **Role:** `Remote Mobile Developer Intern`
+- **Role:** `Remote Mobile Developer`
 - **Org:** `PT. Muri Digital Grup Internasional`
-- **Dates:** `Apr – Jun 2025`
+- **Dates:** `Apr 2025 – Jun 2025`
 - **Line:** Cross-platform mobile delivery in a remote Agile team: sprint planning, daily stand-ups, and a shared API contract with the backend.
 - **Stack:** `React Native · Expo · Redux · Git`
 
 ### Earlier (caption line, no card)
-> Earlier: curriculum content developer at Semarang State Polytechnic, writing WordPress and WooCommerce course modules (Oct – Dec 2024).
+> Earlier: curriculum content developer at Politeknik Negeri Semarang, writing WordPress and WooCommerce course modules (Oct – Dec 2024).
 
-The overlapping `Sept 2025 – Present` (Azura) and `Sept 2026 – Present` (ID Career) rows are both genuine. Do not merge them, do not add an explanation on the page.
+The overlapping `Sept 2025 – Dec 2026` (Azura) and `Aug 2026 – Dec 2026` (ID Career) rows are both genuine. Do not merge them, do not add an explanation on the page.
 
 ---
 
@@ -269,14 +269,14 @@ Small kicker beneath: `Education, GPA, five certifications.`
 **Left block:**
 
 > **D4, Computer Engineering Technology**
-> Semarang State Polytechnic · 2022–2026
+> Politeknik Negeri Semarang · 2022–2026
 > GPA 3.88 / 4.00
 
 **Right block (rows, issuer + date in Charcoal caption):**
 
 | Line | Caption |
 |---|---|
-| `TOEIC 815` | `ETS · Jul 2026` |
+| `TOEIC 815/990` | `ETS · 2026` |
 | `Frontend Developer (React)` | `HackerRank · Jun 2025` |
 | `Problem Solving (Basic)` | `HackerRank · Jun 2025` |
 | `Oracle Database Programming SQL` | `Oracle Academy · Jul 2023` |
@@ -329,9 +329,9 @@ cut the clause rather than soften it.
 
 > Deny Rianto, Fullstack Engineer & DevOps, Semarang
 
-**Meta description (143 chars):**
+**Meta description (151 chars):**
 
-> Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, healthcare, and competition systems end to end.
+> Fullstack engineer in Semarang, ID. Go, Laravel, Nuxt, PostgreSQL, Docker. Two years building government, fintech, healthcare, and competition systems.
 
 **OG title**
 
@@ -343,7 +343,7 @@ cut the clause rather than soften it.
 
 **OG description**
 
-> Two years of production web systems: Go, Laravel, Nuxt, PostgreSQL, Docker. Built end to end, deployed on self-hosted infrastructure.
+> Two years of production web and mobile systems: Go, Laravel, Nuxt, PostgreSQL, Docker. Built end to end, deployed on self-hosted infrastructure.
 
 **`Person` JSON-LD values**
 
@@ -353,9 +353,9 @@ cut the clause rather than soften it.
 | `jobTitle` | `Fullstack Engineer` |
 | `address` | `Semarang, Central Java, Indonesia` |
 | `email` | `denyrianto@outlook.com` |
-| `alumniOf` | `Semarang State Polytechnic` |
+| `alumniOf` | `Politeknik Negeri Semarang` |
 | `sameAs` | GitHub, LinkedIn, `https://portfolio.rianto.site` |
-| `knowsAbout` | `Go`, `Laravel`, `Nuxt.js`, `PostgreSQL`, `Docker`, `Java Spring Boot`, `React`, `TypeScript` |
+| `knowsAbout` | `Go`, `Laravel`, `Nuxt.js`, `PostgreSQL`, `Docker`, `Java Spring Boot`, `React`, `TypeScript`, `Next.js`, `NestJS`, `Kubernetes`, `Jenkins`, `Strapi`, `MySQL`, `Redis`, `React Native` |
 
 ---
 
@@ -404,19 +404,19 @@ Facts used, and where they come from — check this before publishing.
 |---|---|
 | 2 years of experience | Professional Summary |
 | 90% of build in first week | ID Career bullet |
-| 90% app speed improvement (solo) | ID Career bullet |
-| 35% feature contribution | Azura Labs, item 2 |
-| Project engineer lead — reviews others' code while shipping his own, takes over in-flight features | Azura Labs, item 4 |
-| Games-based format of the Azura competition platform | Azura Labs, item 1 (named 2026-11-01) |
-| Enterprise-grade system, served Indonesia-wide (ID Career) | ID Career (named 2026-11-01) |
-| Trademark application processing on an enterprise task/document platform; three tasks taken over | Azura Labs, item 2 (domain approved 2026-11-01) |
+| 85% performance improvement by reworking an inherited legacy codebase | ID Career bullet |
+| 35% of development phase | Azura Labs, item 2 |
+| 100% bugfix ownership | Azura Labs, items 2 and 4 |
+| Production maintenance: 100% bugfixing | Azura Labs, item 4 |
+| Singapore-to-Indonesia remittance platform under NDA; bank disbursement, DevOps, incident response | Azura Labs, item 5 |
+| Trademark application processing; 35% development phase then 100% bugfix from senior engineers | Azura Labs, item 2 |
 | Delivered ahead of schedule | Azura Labs, item 1 |
 | GPA 3.88/4.00 | Education |
-| TOEIC 815 | Certifications |
+| TOEIC 815/990 (2026) | Certifications |
 | Katresna URL | Projects |
 | All 5 project stack lists | Experience + Projects tech stack lines |
 | Job titles and dates | Experience |
-| 80% of delivery via AI agent harness (Opencode) | Technical Skills → Workflow |
-| Histora, Wecom, Authentia — purpose, stack, browsers | Projects → Browser extensions |
+| Agent Harness tool listed | Technical Skills -> DevOps & Tools |
+| Histora, Wecom, Authentia — portfolio-only; not in jobhunt full-content.md; owner confirmation required | Projects -> Browser extensions |
 
 Anything not in this table does not go on the page.

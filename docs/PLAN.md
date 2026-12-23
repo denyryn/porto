@@ -25,8 +25,8 @@ Two audiences, one page:
 
 1. **Nothing invented.** No frameworks, employers, clients, metrics, or URLs absent from `docs/CV.md`.
    Rephrasing, reordering, and emphasis are allowed. Additions are not.
-2. Only two hard numbers may be used: *90% of the build shipped in week one* and *35% of feature work*
-   (Azura Labs ministry project). Plus GPA 3.88 and TOEIC 815. No invented percentages, user counts, or revenue.
+2. Allowed numbers from current CV: 2 years, 90% week-one build, 85% performance improvement, 35% development phase,
+   100% bugfix ownership, GPA 3.88, TOEIC 815/990. No invented percentages, user counts, or revenue.
 3. Client work with no public URL never gets a fake link or a fake product name.
 4. Display type is the design. Copy must survive being set at 300–500px — headlines are 1–4 words, never sentences.
 5. Bahasa Indonesia is out of scope; the CV is English and the audience is international. Keep one language.
@@ -90,9 +90,9 @@ solid parchment. See `COPYWRITING.md §3` for the control labels.
 | # | Title | Link | Why it's here |
 |---|---|---|---|---|
 | 1 | Katresna Creations | katresna.web.id | Only live public product; proves end-to-end + SEO + CI/CD |
-| 2 | National Games Competition Platform | — | Go + Nuxt + Postgres + Docker, games-based competition, delivered ahead of schedule |
-| 3 | National Competition System | — | Laravel + Inertia + React, enterprise-grade and Indonesia-wide, 90% of the build in week one |
-| 4 | Enterprise Task Distribution & Document Processing Platform | — | Trademark application documents, sole bugfix owner, 35% feature contribution, three tasks taken over, Java stack |
+| 2 | National Games Competition Platform | — | Go + Nuxt + PostgreSQL + Docker, national competition platform, delivered ahead of schedule |
+| 3 | National Competition System | — | Laravel + Inertia + React + NestJS + Next.js + Jenkins, 90% in week one, legacy rework improved performance 85% |
+| 4 | Enterprise Task Distribution & Document Processing Platform | — | Trademark application documents, 35% development phase, 100% bugfix ownership, Java stack |
 | 5 | SatuSehat Hospital Integration | — | National health-platform integration, Laravel |
 | 6 | Cross-Platform Mobile App | — | React Native + Expo; shows range beyond web |
 | 7 | Histora | github.com/denyryn/histora | Personal tool; TypeScript, browser APIs, strict rule matching, privacy claim with nothing to hide |
@@ -132,9 +132,9 @@ Tiers derived directly from the CV ratings, not taste:
 
 | Tier | Contents | Basis |
 |---|---|---|
-| **CORE** | Go, Nuxt.js, Docker, Tailwind CSS, Laravel, Opencode, CI/CD | Rating ≥ 5, every build — the agent harness is part of the daily loop |
+| **CORE** | Go, Nuxt.js, Docker, Tailwind CSS, Laravel, Agent Harness, CI/CD | Rating ≥ 5, every build — the agent harness is part of the daily loop |
 | **WORKING** | Java Spring Boot, React, jQuery, Bootstrap, Git, Linux server admin, PostgreSQL, MySQL | Rating 4–5, shipped but not the lead story |
-| **FAMILIAR** | TypeScript, Next.js, Express.js, Nest.js, Inertia.js, Redis, Dokploy, Coolify | Rating 4 or tooling in use |
+| **FAMILIAR** | TypeScript, Next.js, Express.js, NestJS, Inertia, Strapi, Minio, Redis, Kubernetes, Jenkins, Nomad, Grafana | Rating 4 or tooling in use |
 
 A one-line kicker above: `Six languages. One deployment habit.` (No claim beyond the listed skills.)
 
@@ -143,18 +143,18 @@ Three rows, newest first, plus one tertiary line. `EXPERIENCE` is the dullest wo
 
 | Org | Role | Dates | One-line proof |
 |---|---|---|---|
-| Azura Labs | Hybrid Fullstack Engineer | Sept 2025 – Present | Three distinct engagements: games competition platform (Go/Nuxt), ministry trademark platform (Spring Boot), SatuSehat (Laravel) |
-| ID Career | Hybrid Fullstack Engineer & IT Lead | Sept 2026 – Present | National competition system, vendor API integration, Laravel + Inertia + React |
-| PT. Muri Digital Grup Internasional | Remote Mobile Developer Intern | Apr – Jun 2025 | React Native + Expo, Agile/remote delivery |
-| *(tertiary, caption)* | Curriculum Content Developer, Semarang State Polytechnic | Oct – Dec 2024 | WordPress/WooCommerce course modules — one line, no card |
+| Azura Labs | Hybrid Fullstack Engineer | Sept 2025 – Dec 2026 | Five responsibilities: national competition platform (Go/Nuxt), ministry trademark platform (Spring Boot), SatuSehat (Laravel), production maintenance, anonymized Singapore-to-Indonesia remittance platform (DevOps and incident response) |
+| ID Career | Hybrid Fullstack Engineer & IT Lead | Aug 2026 – Dec 2026 | National competition platform, 90% in week one, legacy rework improved performance 85%, IT delivery lead, Laravel + Inertia + React + NestJS + Next.js + Jenkins |
+| PT. Muri Digital Grup Internasional | Remote Mobile Developer | Apr 2025 – Jun 2025 | React Native + Expo, Agile/remote delivery |
+| *(tertiary, caption)* | Curriculum Content Developer, Politeknik Negeri Semarang | Oct – Dec 2024 | WordPress/WooCommerce course modules — one line, no card |
 
-The overlapping `Sept 2025 – Present` (Azura) and `Sept 2026 – Present` (ID Career) entries are real in the CV. Present them as-is, in separate rows;
+The overlapping `Sept 2025 – Dec 2026` (Azura) and `Aug 2026 – Dec 2026` (ID Career) entries are real in the CV. Present them as-is, in separate rows;
 do not merge or hide the overlap. Explain nothing on the page.
 
 ### 4.9 Credentials — label `PAPER TRAIL`
 Caption-scale block, two columns, with a one-line kicker (`Education, GPA, five certifications.`) so the joke stays legible:
-- Left: D4 Computer Engineering Technology, Semarang State Polytechnic, 2022–2026 · GPA 3.88/4.00.
-- Right: certifications list with issuer + date (TOEIC 815, HackerRank Frontend React, HackerRank Problem Solving, Oracle SQL, Oracle DB Design).
+- Left: D4 Computer Engineering Technology, Politeknik Negeri Semarang, 2022–2026 · GPA 3.88/4.00.
+- Right: certifications list with issuer + date (TOEIC 815/990, HackerRank Frontend React, HackerRank Problem Solving, Oracle SQL, Oracle DB Design).
 No badge graphics; a 5-row text list is more editorial and cheaper.
 
 ### 4.10 Footer
@@ -172,11 +172,11 @@ Two columns.
 | CV block | Destination | Treatment |
 |---|---|---|
 | Contact (name, city, email, GitHub, LinkedIn, portfolio) | Header, footer | Phone dropped |
-| Professional summary | About block | Rewritten to fit 55 words, all claims retained |
+| Professional summary | About block | Rewritten to fit 55 words from current summary; drop the removed 80% AI-drafting claim |
 | Technical skills table | Stack tiers | Re-grouped by proficiency tier, no additions |
 | Proficiency bubbles / bar charts | Stack tiers (implicit) | Never rendered as bars; tier label only |
 | Experience (4 entries) | Experience section | 3 rows + 1 caption line |
-| Katresna project | Card 1 | Only card with a URL |
+| Katresna project | Card 1 | Katresna is one of four project URLs once personal extensions stay |
 | Education | Credentials | GPA shown, coursework dropped (noise at this scale) |
 | Certifications | Credentials | All 5, compact |
 | Target roles (Fullstack, DevOps) | Opening strip, header wordmark, SEO | DevOps carried by Docker/CI-CD/Linux proof, not by a separate section |

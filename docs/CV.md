@@ -1,9 +1,9 @@
-# Deny Rianto — Full CV Reference
+# Deny Rianto: Full CV Reference
 
 > Target roles: **Web Fullstack Engineer**, **DevOps**
-> Last updated: 2026-10-27
+> Last updated: 2026-12-23
 >
-> **⚠️ Ground truth — do not fabricate tech stacks or experiences not listed here.**
+> **⚠️ Ground truth: do not fabricate tech stacks or experiences not listed here.**
 > It's OK to rephrase, reorder, and emphasize different skills for each role. It's NOT OK to add frameworks, languages, projects, or experiences that aren't in this document.
 
 ---
@@ -11,6 +11,7 @@
 ## Contact
 
 - **Name:** Deny Rianto
+- **Education:** D4 Computer Engineering Technology, Politeknik Negeri Semarang, GPA 3.88/4.00
 - **Location:** Semarang, Indonesia
 - **Phone:** +62 896-6481-8032
 - **Email:** denyrianto@outlook.com
@@ -22,7 +23,7 @@
 
 ## Professional Summary
 
-Fullstack Engineer, two years in production. API design, database modeling, and the containerized deployment underneath: Docker, reverse proxy, CI/CD on self-hosted infrastructure. Works with a remote team across time zones. AI coding agents draft roughly 80% of delivery; he reviews, integrates, and owns what ships.
+Fullstack Engineer with 2 years of experience owning production web and mobile systems end-to-end, from API and database design to containerized deployment and CI/CD. Delivered national-scale and cross-border platforms across government, fintech, and digital services, leading IT delivery and third-party integrations. Comfortable coordinating across teams and communicating progress clearly to management and external partners.
 
 ---
 
@@ -31,17 +32,17 @@ Fullstack Engineer, two years in production. API design, database modeling, and 
 | Category | Skills |
 |---|---|
 | **Languages** | Go, Java, PHP, JavaScript, TypeScript, SQL |
-| **Frontend** | Nuxt.js, Tailwind CSS, Bootstrap, JQuery, Next.js, React, Inertia.js, HTML5, CSS3 |
-| **Backend** | Laravel, Java Spring Boot, Node.js, Express.js, Nest.js, REST API Design |
-| **Databases** | PostgreSQL, Redis, MySQL |
-| **DevOps** | Docker, CI/CD, Coolify, Dokploy, Vercel, Linux Server Administration |
-| **Tools** | Git, Opencode, Claude Code |
-| **Workflow** | AI agent harness (Opencode) — roughly 80% of day-to-day delivery, chosen for high-volume, fast-turnaround work |
+| **Frontend** | Nuxt.js, Tailwind CSS, Bootstrap, JQuery, Next.js, React |
+| **Backend** | Laravel, Java Spring Boot, Node.js, Express.js, NestJS, Inertia, Strapi, REST API Design |
+| **Mobile** | React Native, Expo, Redux |
+| **Databases** | PostgreSQL, Redis, MySQL, Minio (S3-compatible) |
+| **DevOps & Tools** | Docker, Kubernetes, Jenkins, Git, CI/CD, Vercel, Nomad, Grafana, Linux Server Administration, Agent Harness |
 | **Other** | Agile/Scrum, Technical Documentation, Team Collaboration |
 
-### Proficiency Bubble Ratings (1-6, highest first)
+### Proficiency Bubble Ratings (1-6 scale, highest first)
+> Rating: subjective proficiency (1=beginner, 6=expert). Percentage next to it = confidence/comfort level in production.
 
-Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (5), Tailwind CSS (5), Bootstrap (5), JQuery (5), Git (5), JavaScript (5), React (5), Opencode (5), Claude Code (5), TypeScript (4), Next.js (4), Node.js (4), Express.js (4), Nest.js (4), Inertia.js (4), Dokploy (4)
+Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (5), Tailwind CSS (5), Bootstrap (5), JQuery (5), Git (5), JavaScript (5), TypeScript (4), Next.js (4), Node.js (4), Express.js (4)
 
 ### Bar Chart Ratings (%)
 
@@ -56,57 +57,53 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 
 ## Experience
 
-### Hybrid Fullstack Engineer & IT Lead — ID Career
-*Sept 2026 – Present | Semarang, Indonesia*
+### Hybrid Fullstack Engineer & IT Lead at ID Career
+*Aug 2026 – Dec 2026 | Indonesia*
 
-- Working on **national competition system** — enterprise-grade, served Indonesia-wide — collaborating with external vendors for API integration
-- Built E2E fullstack project with **Laravel, Inertia.js, and React** — delivered **90% progress within the first week** after joining, owning fullstack development end-to-end
-- As sole developer, improved **overall application speed by 90%** through frontend and backend work
-- **Tech stack:** Laravel, Inertia.js, React, REST API Integration, Git
+**Note:** Worked in parallel with Azura Labs (Sept 2025 – Dec 2026) during Aug–Dec 2026.
 
-### Hybrid Fullstack Engineer — Azura Labs
-*Sept 2025 – Present | Semarang, Indonesia*
+- Sole developer of a national competition platform; delivered 90% of the system in the first week, absorbed mid-project scope changes, and owned web development through launch
+- Reworked an inherited legacy codebase to improve overall system performance by 85%
+- Led IT delivery from week two, aligning cross-functional teams and third-party vendors to integrate and ship new web capabilities
+- Owned stakeholder communication, presenting progress to management and negotiating development scope and timelines
+- **Tech stack:** Laravel, Inertia, React, NestJS, Next.js, Jenkins, Git
 
-**Four distinct responsibilities under this role — do not conflate their tech stacks:**
+### Hybrid Fullstack Engineer at Azura Labs
+*Sept 2025 – Dec 2026 | Semarang, Indonesia*
 
-1. **National games competition platform** — DevOps and Fullstack Engineer. Games-based national competition. Go backend, Nuxt.js + Tailwind CSS frontend, PostgreSQL, Docker. Delivered ahead of schedule.
-2. **Trademark application task distribution and document processing platform** (government ministry client) — Sole contributor for bugfixing during the project's maintenance stage, taking over three tasks from other engineers. 35% contribution on feature building. Java Spring Boot, JQuery, Bootstrap.
-3. **Hospital feature (Satusehat)** — Laravel, JQuery, Bootstrap. Integrated with Indonesia's national health platform.
-4. **Project engineer lead** — reviews other engineers' code while shipping his own work; takes over in-flight features when needed.
+**Five distinct responsibilities under this role: do not conflate their tech stacks.**
 
-- **Overall tech stack:** Go, Nuxt.js, Tailwind CSS, PostgreSQL, Docker, Java Spring Boot, JQuery, Bootstrap, Laravel, Git
+1. **National competition platform:** Delivered ahead of schedule as DevOps and Fullstack Engineer, owning a Go backend, Nuxt.js + Tailwind CSS frontend, PostgreSQL database, and Docker deployment.
+2. **National-wide government ministry trademark management system:** Contributed 35% of the development phase, then took over all bugfix work (100%) from senior engineers. Java Spring Boot, JQuery, Bootstrap.
+3. **Hospital feature (Satusehat):** Laravel, JQuery, Bootstrap. Integrated with Indonesia's national health platform.
+4. **Production maintenance:** Solely responsible for 100% of bugfixing during the project's maintenance stage.
+5. **Singapore-to-Indonesia remittance platform (fintech, name under NDA):** Integrated a major bank as the main disbursement channel for the Singapore-Indonesia corridor; handled DevOps work (domain setup, server behavior monitoring, debugging service-down incidents); handled production incident response, including security patch rollout.
 
-### Remote Mobile Developer Intern — PT. Muri Digital Grup Internasional
-*Apr 2025 – Jun 2025 | Remote*
+- **Overall tech stack:** Go, Nuxt.js, Tailwind CSS, PostgreSQL, Docker, Java Spring Boot, JQuery, Bootstrap, Laravel, Git, Next.js, MySQL, Redis, Nomad, Grafana
 
-- Developed a cross-platform mobile app with React Native and Expo, working closely with backend engineers on API integration and data flow
-- Operated in an Agile team, contributing to sprint planning, daily stand-ups, and iterative feature delivery
-- **Tech stack:** React Native, Expo, Redux, Git
+### Earlier Experience
 
-### Curriculum Content Developer — Semarang State Polytechnic
-*Oct 2024 – Dec 2024 | Semarang, Indonesia* — `FLAG: exclude-from-tex`
-> **Flag:** `exclude-from-tex` — retained in source history, excluded from `cv-design/main.tex` and `resume-ats/resume.tex` per 2026-09-11 decision (keep in source, do not render in PDFs)
-
-- Assisted in developing course materials for the International Business Management program
-- Researched, organized, and wrote structured learning modules covering WordPress and WooCommerce
-- Received positive feedback from instructors and students for content quality
-- **Tech stack:** WordPress, WooCommerce, Git
+- **Remote Mobile Developer** at PT. Muri Digital Grup Internasional (Apr 2025 – Jun 2025, Remote): React Native, Expo, Redux, Git
+- **Curriculum Content Developer** at Politeknik Negeri Semarang (Oct 2024 – Dec 2024, Semarang): WordPress, WooCommerce, Git
 
 ---
 
 ## Projects
 
-### Katresna Creations — Digital Service Platform
-*Mar 2025 – Present | Product Engineer*
+### Katresna Creations: Digital Service Platform
+*Mar 2025 – Present | Fullstack Developer*
 
-- Built a digital service platform end-to-end with Strapi, Next.js, and PostgreSQL on S3-compatible storage
-- Implemented SSR with SEO optimization
-- Automated CI/CD via Coolify on self-hosted infrastructure (Docker, reverse proxy)
-- Collaborated with UI/UX designers to deliver a responsive user experience
+- Built a full-stack digital service platform that attracted paying customers across Asia (Japan, Malaysia, Thailand, Indonesia) and the Americas
+- Implemented server-side rendering and SEO optimization, improving page performance and discoverability
+- Automated CI/CD pipelines on self-hosted Docker infrastructure with reverse proxy
 - **URL:** https://katresna.web.id
-- **Tech stack:** Next.js, Strapi, PostgreSQL, Minio (S3-compatible), Coolify, Docker, Git
+- **Tech stack:** Next.js, Strapi, PostgreSQL, Minio (S3-compatible), Docker, Git
 
-### Browser extensions — personal tools
+### Portfolio-only projects
+
+> Not sourced from jobhunt `full-content.md`; kept on the portfolio and in this reference pending owner approval to add them to jobhunt.
+
+#### Browser extensions — personal tools
 *2026 | Author*
 
 - **Histora** — removes chosen pages from browsing history. Exact rules (domain, subdomain, keyword, path), a local audit log, a passcode-locked settings page, and a scheduled re-check. Chrome/Chromium/Edge and Firefox builds, tag-driven releases with SHA-256 checksums.
@@ -119,9 +116,9 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 
 ## Education
 
-- **Diploma 4 (D4), Computer Engineering Technology** — Semarang State Polytechnic (2022–2026)
+- **D4 Computer Engineering Technology** at Politeknik Negeri Semarang (2022–2026)
 - **GPA:** 3.88 / 4.00
-- **Relevant Coursework:** Data Structures, Database Design, Web Programming, Web Frameworks, Mobile Programming, Big Data, Machine Learning
+- **Thesis:** Design and Development of a Library Room Occupancy Detection System Based on Artificial Intelligence of Things (AIoT)
 
 ---
 
@@ -129,9 +126,9 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 
 | Name | Issuer | Date |
 |---|---|---|
-| TOEIC (Score: 815) | ETS | Jul 2026 |
 | Frontend Developer (React) | HackerRank | Jun 2025 |
 | Problem Solving (Basic) | HackerRank | Jun 2025 |
+| TOEIC Listening & Reading | 815/990 | 2026 |
 | Oracle Database Programming SQL | Oracle Academy | Jul 2023 |
 | Oracle Database Design | Oracle Academy | May 2023 |
 
@@ -139,13 +136,9 @@ Go (6), Nuxt.js (6), PostgreSQL (6), Docker (5), Laravel (5), Java Spring Boot (
 
 ## CV File Locations
 
-- **Design CV (LaTeX, 2-page A4):** `cv-design/main.tex` → `cv-design/main.pdf`
-- **ATS Resume (LaTeX, 2-page Letter):** `resume-ats/resume.tex` → `resume-ats/resume.pdf`
-- **Class file (patched for Fedora):** `cv-design/developercv.cls`
+- **ATS Resume (LaTeX, 1-page):** `resume-ats/resume.tex` → `resume-ats/resume.pdf`
 - **This reference:** `full-content.md`
 
 ### LaTeX Compilation Notes
 
-- Design CV: `cd cv-design && lualatex main.tex` (requires Carlito font, Font Awesome 5)
-- ATS Resume: `cd resume-ats && rm -f resume.{aux,log,out} && pdflatex resume.tex` (uses `glyphtounicode` for ATS compatibility)
-- `developercv.cls` patched: `moresize.sty` and `raleway.sty` replaced with fallback definitions + Carlito via `fontspec` (Fedora TeXLive compatibility)
+- ATS Resume: `cd resume-ats && rm -f resume.{aux,log,out} && xelatex resume.tex` (requires `texlive-xetex` + Source Serif 4 via `adobe-source-serif-fonts`; `glyphtounicode` is guarded for XeTeX)

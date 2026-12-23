@@ -20,7 +20,7 @@ export const stackTiers: StackTier[] = [
       "Docker",
       "Tailwind CSS",
       "Laravel",
-      "Opencode",
+      "Agent Harness",
       "CI/CD",
     ],
   },
@@ -43,11 +43,15 @@ export const stackTiers: StackTier[] = [
       "TypeScript",
       "Next.js",
       "Express.js",
-      "Nest.js",
-      "Inertia.js",
+      "NestJS",
+      "Inertia",
+      "Strapi",
+      "Minio",
       "Redis",
-      "Dokploy",
-      "Coolify",
+      "Kubernetes",
+      "Jenkins",
+      "Nomad",
+      "Grafana",
     ],
   },
 ];
@@ -56,22 +60,22 @@ export const experience = {
   label: "THE RECORD",
   kicker: "Roles, newest first.",
   earlier:
-    "Earlier: curriculum content developer at Semarang State Polytechnic, writing WordPress and WooCommerce course modules (Oct – Dec 2024).",
+    "Earlier: curriculum content developer at Politeknik Negeri Semarang, writing WordPress and WooCommerce course modules (Oct – Dec 2024).",
 };
 
 export const roles: Role[] = [
   {
     role: "Hybrid Fullstack Engineer & IT Lead",
     org: "ID Career",
-    dates: "Sept 2026 – Present",
-    line: "Enterprise-grade national competition system, served Indonesia-wide, on Laravel, Inertia.js, and React. 90% of the build in the first week, vendor APIs integrated alongside. Sole developer; frontend and backend work cut overall app speed by 90%.",
-    stack: ["Laravel", "Inertia.js", "React", "REST API integration", "Git"],
+    dates: "Aug 2026 – Dec 2026",
+    line: "Sole developer of a national competition platform: 90% delivered in week one; reworked an inherited legacy codebase for 85% better performance. Led IT delivery from week two, aligning teams and vendor integrations through launch.",
+    stack: ["Laravel", "Inertia", "React", "NestJS", "Next.js", "Jenkins", "Git"],
   },
   {
     role: "Hybrid Fullstack Engineer",
     org: "Azura Labs",
-    dates: "Sept 2025 – Present",
-    line: "Three engagements: a games competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel. Project engineer lead; reviews others' code while shipping his own, takes over in-flight features.",
+    dates: "Sept 2025 – Dec 2026",
+    line: "Five responsibilities: a national competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel, production maintenance, and a Singapore-to-Indonesia remittance platform under NDA, with DevOps and incident response.",
     stack: [
       "Go",
       "Nuxt.js",
@@ -82,10 +86,16 @@ export const roles: Role[] = [
       "jQuery",
       "Bootstrap",
       "Laravel",
+      "Git",
+      "Next.js",
+      "MySQL",
+      "Redis",
+      "Nomad",
+      "Grafana",
     ],
   },
   {
-    role: "Remote Mobile Developer Intern",
+    role: "Remote Mobile Developer",
     org: "PT. Muri Digital Grup Internasional",
     dates: "Apr – Jun 2025",
     line: "Cross-platform mobile delivery in a remote Agile team: sprint planning, daily stand-ups, and a shared API contract with the backend.",
@@ -100,13 +110,13 @@ export const credentials = {
 
 export const education: Education = {
   award: "D4, Computer Engineering Technology",
-  school: "Semarang State Polytechnic",
+  school: "Politeknik Negeri Semarang",
   years: "2022–2026",
   gpa: "GPA 3.88 / 4.00",
 };
 
 export const certifications: Certification[] = [
-  { name: "TOEIC 815", issuer: "ETS", date: "Jul 2026" },
+  { name: "TOEIC 815/990", issuer: "ETS", date: "2026" },
   { name: "Frontend Developer (React)", issuer: "HackerRank", date: "Jun 2025" },
   { name: "Problem Solving (Basic)", issuer: "HackerRank", date: "Jun 2025" },
   {
