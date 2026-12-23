@@ -97,7 +97,7 @@ Eight cards. Visuals are off: every card renders a hairline rule and a stack kic
 - **Title:** `Trademark Registration System`
 - **Description:** Trademark registration documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.
 - **NDA:** client is a directorate under a government ministry; the domain (trademark registration processing) may be described, the client's name may not. The description must not repeat the title.
-- **Metadata:** `Fullstack Engineer · Azura Labs · Sept 2025 – Dec 2026`
+- **Metadata:** `Fullstack Engineer · Azura Labs · Nov 2025 – Jul 2026`
 - **Visual:** none (NDA) — stack kicker only
 
 ### Card 5 — SatuSehat Hospital Integration

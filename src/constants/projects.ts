@@ -29,7 +29,7 @@ export const projects: Project[] = [
     plate: "JAVA",
     description:
       "Trademark registration documents, assigned and processed for a government ministry: Java Spring Boot, jQuery, Bootstrap. Contributed 35% of the development phase, then took over all bugfix work from senior engineers.",
-    meta: "Fullstack Engineer · Azura Labs · Sept 2025 - Dec 2026",
+    meta: "Fullstack Engineer · Azura Labs · Nov 2025 - Jul 2026",
   },
   {
     title: "SatuSehat Hospital Integration",
