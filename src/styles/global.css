@@ -427,9 +427,9 @@ html { scrollbar-gutter: stable; }
 }
 .prose a:hover { color: var(--color-accent); }
 .prose ul, .prose ol { margin: 0; padding-left: 1.6em; }
-.prose ul { list-style: disc; }
+.prose ul { list-style-type: "- "; }
 .prose ol { list-style: decimal; }
-.prose ul ul { list-style-type: circle; }
+.prose ul ul { list-style-type: "- "; }
 .prose li { padding-left: 0.25em; }
 .prose li + li { margin-top: 0.65em; }
 .prose li > ul, .prose li > ol { margin-top: 0.65em; }
