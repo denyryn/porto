@@ -1,0 +1,153 @@
+---
+title: "Why versioning and tag release matters on deployed system"
+description: "Without release tags, a deployed container only knows the latest tag: nobody can tell which build is live or what to go back to when the next release breaks. Versioned tags give every deploy a commit, an image digest and a previous release to return to."
+date: 2026-12-24
+draft: false
+---
+
+I used to treat `:latest` as the deployment. CI built the image, pushed it with the same tag, and the server pulled whatever `:latest` pointed at that minute. It worked for a long time, which is exactly why the first bad release hurt: I could see the app was broken, but I could not say which build was running or what to put back.
+
+## The problem: a moving tag
+
+A tag like `:latest` is a pointer, not a version. Every push moves it to a new image. The server, the registry and the CI logs all end up describing different moments in time.
+
+- **You cannot name the live build.** `docker ps` shows `ghcr.io/.../app:latest`. It does not show which commit produced that image or when it was built.
+- **The previous build disappears.** The next push overwrites `:latest`. When the new image fails, there is no old reference in the registry to pull.
+- **Rebuilding the old commit is not the same thing.** Dependencies, base images and lockfiles can resolve differently than they did last week. You get a new build from old code, not the artifact that was running before.
+- **Debugging moves onto the server.** You SSH in to compare image IDs and timestamps by hand, hoping the CI logs are still around.
+
+## What an incident looks like
+
+A release goes out at night. The new container starts, then errors begin coming in from a page that worked before the deploy. The fix is obvious: go back to the build from an hour ago. Then the work starts.
+
+1. Find the old container or image. It was replaced, and `:latest` now points at the broken one.
+2. Search the CI logs for the previous commit, then trigger a new build from it.
+3. Wait for the build while the broken version stays live.
+4. Hope the old commit still builds with today’s dependencies.
+
+By the time the rebuild finishes, you have spent the incident reconstructing a release that already existed. If the old commit no longer builds cleanly, you are fixing forward under pressure instead of rolling back.
+
+## What a release tag gives you
+
+A release tag is a fixed name for one image. Pushing `ghcr.io/.../app:v1.4.2` records a single artifact, separate from `:latest`.
+
+- **A name to talk about.** The deploy, the incident notes and the next day’s standup refer to `v1.4.2`, not “the build from around midnight”.
+- **A chain back to source.** `v1.4.2` maps to one git tag and one commit. The image digest maps back to the tag, so from a running container you can reach the exact code.
+- **A previous image that still exists.** The registry keeps `v1.4.1` next to `v1.4.2`. Rolling back is a pull and restart, not a rebuild.
+- **One artifact for every environment.** The same tag and digest go through staging and production. What you tested is what you deployed.
+
+> A release tag is the handle you grab when production breaks: it names the version that is live and the version to return to.
+
+## How I tag and deploy
+
+A release starts with a git tag, not a merge to `main`. Merges still run tests; only a `v*.*.*` tag triggers the publish job.
+
+```yaml
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push release image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+            ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+```
+
+Deployments reference a release tag, never `:latest`:
+
+```yaml
+services:
+  app:
+    image: ghcr.io/denyryn/app:${APP_VERSION:?set APP_VERSION}
+```
+
+The tag lives in an `.env` file on the server or in the Dokploy service settings. A normal deploy sets `APP_VERSION=v1.4.2`, then pulls and recreates the container:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+`:latest` can still be pushed as a convenience for someone running the image locally. Production does not read it.
+
+<figure class="pipeline-diagram" aria-label="Diagram of the release and rollback path">
+  <ol class="pipeline-diagram__track">
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Tag the release</span>
+      <span class="pipeline-diagram__detail">git tag v1.4.2 marks the commit that ships.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Build once</span>
+      <span class="pipeline-diagram__detail">CI builds the image and pushes v1.4.2 and its commit SHA to GHCR.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Registry keeps both</span>
+      <span class="pipeline-diagram__detail">v1.4.2 and v1.4.1 stay pullable, each on one image digest.</span>
+    </li>
+    <li class="pipeline-diagram__step">
+      <span class="pipeline-diagram__stage">Deploy or roll back</span>
+      <span class="pipeline-diagram__detail">The server pulls the chosen tag and restarts the container.</span>
+    </li>
+  </ol>
+  <figcaption>The release path: one tag, one image, and the previous tag ready when the new one fails.</figcaption>
+</figure>
+
+To see what is actually running, read the image reference and digest from the container instead of trusting the deploy log:
+
+```bash
+docker inspect --format '{{.Config.Image}}' app
+docker inspect --format '{{index .RepoDigests 0}}' app
+```
+
+## Rolling back
+
+Rollback is the same deploy with the previous tag:
+
+```bash
+APP_VERSION=v1.4.1 docker compose pull app
+APP_VERSION=v1.4.1 docker compose up -d app
+```
+
+With Dokploy, set the service image to the previous tag and redeploy. No rebuild, no dependency resolution, no waiting on CI: the image was already built and signed off when that release shipped, and it is still sitting in the registry.
+
+### Test the rollback before you need it
+
+A rollback path you have never run is a guess. Roll back once on a normal day, confirm the previous tag pulls, starts and passes its health check, then move forward again. If the old tag was deleted by registry cleanup or needs a different env var, you want to learn that during a calm afternoon, not at midnight with users watching errors.
+
+## What tags do not fix
+
+- **Moved tags.** Treat published release tags as immutable: never re-push `v1.4.2` with new code. Cut `v1.4.3` instead. When you need a stricter guarantee, deploy the digest (`@sha256:...`) pinned in the release notes.
+- **Database changes.** Code rollback assumes the old image can still talk to the current schema. Use expand-and-contract migrations: add new columns first, keep the old ones readable, drop them a release later. A destructive migration needs a backup restore, not a tag pull.
+- **Registry cleanup.** Keep a few previous release tags in the registry. Deleting old images to save space deletes your rollback path.
+- **Detecting the incident.** A tag tells you what is live, not whether it is healthy. Health checks and alerts still do that job.
+
+## Closing
+
+Before the next deploy, tag the build that is live now. Then the next time a release misbehaves, going back is a tag change and a restart, not a search through CI logs and a rebuild while users watch errors.
