@@ -2,6 +2,7 @@
 
 > Source decision: MDX-backed writing section, styled as a quiet Medium-like reading experience inside the existing dark Console system.
 > Status: implemented 2026-12-23. First real post added: `migrate-your-build-from-home-server-to-github-actions.mdx`.
+> Authoring guide for new posts: [WRITING.md](WRITING.md). RSS, contents rail, heading anchors, share dialog and code toolbar shipped after this milestone record; `WRITING.md` describes the current behaviour.
 
 ## Locked decisions
 
