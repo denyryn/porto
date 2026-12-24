@@ -111,10 +111,15 @@ const shareLinks = {
           </div>
           <footer class="article__foot">
             <a href="/writing">Back to writing</a>
-            <button type="button" class="btn btn--quiet" command="show-modal" commandfor="share-dialog">
-              <Icon name="lucide:share-2" width={16} height={16} aria-hidden="true" is:inline />
-              <span>Share</span>
-            </button>
+            <div class="article__actions">
+              <a class="btn btn--quiet btn--icon" href="/rss.xml" aria-label="RSS feed" title="RSS feed">
+                <Icon name="lucide:rss" width={16} height={16} aria-hidden="true" is:inline />
+              </a>
+              <button type="button" class="btn btn--quiet" command="show-modal" commandfor="share-dialog">
+                <Icon name="lucide:share-2" width={16} height={16} aria-hidden="true" is:inline />
+                <span>Share</span>
+              </button>
+            </div>
             <span id="article-url" class="visually-hidden">{canonical}</span>
             {
               (newer || older) && (

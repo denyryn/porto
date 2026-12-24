@@ -4,6 +4,7 @@ import Header from "../../components/Header.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { site } from "../../constants/site";
 import { formatWritingDate, getPublishedWritings } from "../../lib/writings";
+import { Icon } from "astro-icon/components";
 
 /* Static by design: the SSR default is for future dynamic routes. */
 export const prerender = true;
@@ -21,7 +22,13 @@ const posts = await getPublishedWritings();
   <Header base="/" />
   <main id="main" class="writing-index">
     <div class="container">
-      <h1 class="writing-index__title">Writing</h1>
+      <div class="writing-index__head">
+        <h1 class="writing-index__title">Writing</h1>
+        <a class="btn btn--quiet" href="/rss.xml">
+          <Icon name="lucide:rss" width={16} height={16} aria-hidden="true" is:inline />
+          <span>RSS</span>
+        </a>
+      </div>
       {
         posts.length ? (
           <ol class="writing-list">
@@ -46,6 +53,12 @@ const posts = await getPublishedWritings();
 
 <style>
   .writing-index { padding-block: var(--space-3xl) var(--section-gap); }
+  .writing-index__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
   .writing-index__title {
     font-family: var(--font-display);
     font-size: var(--text-section);

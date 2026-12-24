@@ -25,7 +25,7 @@ export default defineConfig({
     mdx(),
     icon({
       include: {
-        lucide: ['clipboard', 'check', 'wrap-text', 'link-2', 'share-2', 'x', 'mail'],
+        lucide: ['clipboard', 'check', 'wrap-text', 'link-2', 'share-2', 'x', 'mail', 'rss'],
         'simple-icons': ['whatsapp', 'x', 'instagram', 'telegram', 'linkedin', 'facebook'],
       },
     }),
