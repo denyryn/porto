@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
-import { hero, site } from "../constants/site";
+import { site } from "../constants/site";
 
 interface Props {
   title?: string;
@@ -24,7 +24,9 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.origin).href;
-const ogImage = new URL("/images/og.jpg", site.origin).href;
+const ogImage = new URL("/images/og-banner.jpg", site.origin).href;
+const ogImageAlt =
+  "Deny Rianto, Software Engineer. Two years shipping production-grade web and mobile products end to end. portfolio.rianto.site";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -67,14 +69,14 @@ const personSchema = {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={hero.portrait.alt} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={hero.portrait.alt} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />

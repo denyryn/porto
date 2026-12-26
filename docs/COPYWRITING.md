@@ -333,7 +333,7 @@ cut the clause rather than soften it.
 
 **OG image**
 
-> `/images/og.jpg` — 1200×630, portrait centred on its own background.
+> `/images/og-banner.jpg` — 1200×630, the blue Deny Rianto banner (name, one-line role and site) centred on a blurred extension of itself.
 
 **OG description**
 
