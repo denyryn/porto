@@ -658,6 +658,7 @@ html { scrollbar-gutter: stable; }
 }
 @media (max-width: 60rem) {
   .article-page { padding-block: var(--space-2xl) var(--section-gap-s); }
+  .toc-inline { display: none; }
   .article { font-size: 1.125rem; }
   .prose h2 { font-size: 1.55rem; }
   .prose h3 { font-size: 1.3rem; }
