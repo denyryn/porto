@@ -21,7 +21,10 @@ const items = navItems
 
 <header class="site-nav">
   <div class="container site-nav__inner">
-    <a href="/" class="wordmark" aria-label="{site.name}, home">{site.name}</a>
+    <a href="/" class="wordmark" aria-label={`${site.name}, home`}>
+      <img src="/favicon-32x32.png" alt="" width="20" height="20" />
+      {site.name}
+    </a>
     <nav aria-label="Sections">
       <ul class="nav-links">
         {
