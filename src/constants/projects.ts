@@ -38,31 +38,4 @@ export const projects: Project[] = [
       "A hospital feature wired into Indonesia’s national health platform. Laravel, jQuery, Bootstrap. The integration was the work; the screen was the easy part.",
     meta: "Fullstack Engineer · Azura Labs · Dec 2025 - Feb 2026",
   },
-  {
-    title: "Histora",
-    plate: "MV3",
-    description:
-      "A browser extension that removes chosen pages from history as they load. Rules match domain, subdomain, keyword, and path exactly, with an audit log and a scheduled re-check. All of it runs on the device, with no network requests.",
-    meta: "Browser extension · Personal · 2026",
-    href: "https://github.com/denyryn/histora",
-    hrefLabel: "github.com/denyryn/histora",
-  },
-  {
-    title: "Wecom",
-    plate: "MV3",
-    description:
-      "Point at any element on a page, leave a comment, and export a locator a coding agent can act on: selector, tag, text, geometry, URL. Reads the DOM instead of a screenshot; nothing leaves the browser.",
-    meta: "Browser extension · Personal · 2026",
-    href: "https://github.com/denyryn/wecom",
-    hrefLabel: "github.com/denyryn/wecom",
-  },
-  {
-    title: "Authentia",
-    plate: "MV3",
-    description:
-      "A TOTP authenticator in the toolbar: live codes, a vault encrypted behind a passcode, encrypted backups, and QR capture by framing the code on the page, no camera. Chromium MV3 and Firefox MV2.",
-    meta: "Browser extension · Personal · 2026",
-    href: "https://github.com/denyryn/authentia",
-    hrefLabel: "github.com/denyryn/authentia",
-  },
 ];
