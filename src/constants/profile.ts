@@ -72,7 +72,7 @@ export const roles: Role[] = [
     stack: ["Laravel", "Inertia", "React", "NestJS", "Next.js", "Jenkins", "Git"],
   },
   {
-    role: "Hybrid Fullstack Engineer",
+    role: "Remote Fullstack Engineer",
     org: "Azura Labs",
     dates: "Sept 2025 – Dec 2026",
     line: "Five responsibilities: a national competition platform in Go and Nuxt, a ministry trademark system in Spring Boot, SatuSehat in Laravel, production maintenance, and a Singapore-to-Indonesia remittance platform under NDA, with DevOps and incident response.",
